@@ -319,7 +319,7 @@ def generate_dashboard_html(
 <body>
 <header>
   <h1>Constraint-Aware Automated I/O Pin Assignment &amp; Optimization</h1>
-  <p>VLSI Physical Design Project Dashboard &bull; Hari Hara Sudhan R (24VL0018) &amp; Krisanth M (24VL0027) &bull; Mentor: Dr. K. Thiruvengadam</p>
+  <p>VLSI Physical Design &bull; Automated I/O Pin Assignment &amp; Optimization Report</p>
 </header>
 <main>
   {''.join(sections_html)}

@@ -1,65 +1,85 @@
-# PinOpt Studio — Constraint-Aware Automated I/O Pin Assignment for VLSI Physical Design
+# Constraint-Aware I/O Pin Optimizer
 
-Automated, constraint-aware I/O pin assignment and optimization framework with an interactive **Live Studio Web App**, Python optimization CLI, verified Verilog RTL benchmarks, and ready-to-run **Yosys + OpenROAD** scripts.
+Automated, constraint-aware I/O pin assignment and optimization framework for VLSI physical design. Features an OpenROAD/KLayout-style interactive **EDA Workbench** (`studio/index.html`), a Python optimization CLI, Verilog RTL & Yosys JSON parsing, DEF 5.8 / OpenROAD TCL exporters, and ready-to-run **Yosys + OpenROAD** scripts.
 
-> **Team:** Hari Hara Sudhan R (24VL0018) & Krisanth M (24VL0027)  
-> **Mentor:** Dr. K. Thiruvengadam  
-> **Department:** Electronics Engineering (VLSI Design & Technology), Chennai Institute of Technology
+---
+
+## Visual Preview (Baseline vs. Optimized)
+
+### Mini RISC-V Core (`riscv_mini_top` — 111 I/O Pins, 6 Macros)
+| Sequential Baseline (Before) | Simulated Annealing Optimized (After) |
+| :---: | :---: |
+| ![riscv_mini_top baseline](outputs/riscv_mini_top/layout_baseline.svg) | ![riscv_mini_top optimized](outputs/riscv_mini_top/layout_optimized.svg) |
+
+### Mini-SoC (`soc_top` — 78 I/O Pins, 6 Macros)
+| Sequential Baseline (Before) | Simulated Annealing Optimized (After) |
+| :---: | :---: |
+| ![soc_top baseline](outputs/soc_top/layout_baseline.svg) | ![soc_top optimized](outputs/soc_top/layout_optimized.svg) |
+
+---
+
+## Benchmark Results (vs. Sequential Baseline)
+
+| Design | I/O Pins | Sub-Blocks | Total HPWL Reduction | Worst RC Delay Reduction | Flyline Crossing Reduction | DRC Violations |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `alu_8bit` | 34 | 4 | **-4.3%** | **-4.9%** | `0 → 0` | **0** |
+| `soc_top` | 78 | 6 | **-42.1%** | **-43.7%** | **-98.9%** (`352 → 4`) | **0** |
+| `riscv_mini_top` | 111 | 6 | **-58.2%** | **-55.4%** | **-99.3%** (`1777 → 12`) | **0** |
+| `aes128_top` | 120 | 5 | **-55.3%** | **-50.5%** | **-99.4%** (`1079 → 7`) | **0** |
 
 ---
 
 ## Features
 
-- **PinOpt EDA Workbench (`studio/index.html`)** — Realistic, OpenROAD/KLayout-style docked CAD interface (upload-only, zero presets, works offline & on GitHub Pages):
-  - **Open / Drag & Drop ANY Verilog (`.v` / `.sv`) or Yosys JSON (`.json`) netlist** (sample designs included in `inputs/`)
-  - **Authentic Physical Layout Rendering:** X/Y micrometer rulers, standard-cell row striping, PDN grid, corner keep-out hazard zones, macro placement halos with pin-1 markers, rectangular metal I/O pads (`metal2` / `metal3`) seated flush on the die boundary, and orthogonal Manhattan routing with via markers
-  - **Layer Visibility Panel** + mouse-wheel **Zoom & Pan** + live `(X, Y)` cursor readout in µm
-  - **Live Animated Simulated Annealing** with convergence curve, Split Compare slider, and congestion heatmap
-  - **OpenROAD-Style TCL / Log Console** + searchable pin coordinate table
-  - **One-Click Exports:** OpenROAD `.tcl`, DEF 5.8 `.def`, `.csv`, and printable layout
-- **Python CLI Engine (`run_project.py`)** — Compares 4 algorithms across all benchmarks (`Random`, `Sequential`, `Greedy`, and **Simulated Annealing**)
-- **Sample Inputs (`inputs/`)** — 5 ready-to-upload Verilog files: `alu_8bit.v`, `soc_top.v`, `riscv_mini_top.v`, `aes128_top.v`, `iot_sensor_hub.v`
-- **Verified RTL Testbenches (`rtl/tb/`)** — Self-checking testbenches verified in Icarus Verilog (`8/8` and `6/6` passed)
-- **OpenROAD & Yosys Flow (`openroad_flow/`)** — Drop-in scripts for full physical-design & STA evaluation on Linux/WSL2/Docker.
+- **Interactive EDA Workbench (`studio/index.html`)** — Upload-only, zero-dependency CAD UI (runs offline or on GitHub Pages):
+  - Drag & drop any Verilog (`.v` / `.sv`) or Yosys JSON (`.json`) netlist
+  - X/Y micrometer rulers, standard-cell row striping, PDN mesh, corner keep-out hazard zones, macro halos & pin-1 chamfer markers
+  - Rectangular metal I/O pads (`metal2` horizontal / `metal3` vertical) with orthogonal Manhattan routing and via markers
+  - Layer visibility panel, mouse-wheel zoom & pan, live `(X, Y µm)` cursor coordinates, congestion heatmap, Split Compare slider, and OpenROAD-style TCL console
+  - Interactive physical rule sliders and per-block side locks (`N` / `S` / `E` / `W`)
+  - One-click export to OpenROAD `.tcl`, DEF 5.8 `.def`, `.csv`, and printable layout
+- **Python CLI Engine (`run_project.py`)** — Compares 4 placement strategies (`Random`, `Sequential`, `Greedy Connectivity`, and `Simulated Annealing`) across all designs and exports complete artifacts
+- **Sample Inputs (`inputs/`)** — 5 ready-to-upload Verilog designs (`alu_8bit.v`, `iot_sensor_hub.v`, `soc_top.v`, `riscv_mini_top.v`, `aes128_top.v`)
+- **Verified RTL Testbenches (`rtl/tb/`)** — Self-checking testbenches verified with Icarus Verilog (`alu_8bit`: `8/8` passed, `soc_top`: `6/6` passed)
+- **OpenROAD & Yosys Flow (`openroad_flow/`)** — Drop-in synthesis, floorplan, pin placement, routing, and STA scripts for Linux / WSL2 / Docker
 
 ---
 
 ## Repository Structure
 
 ```text
-VPD-Project/
+constraint-aware-io-pin-optimizer/
 ├── studio/
-│   └── index.html              # Live Interactive PinOpt Studio (GitHub Pages ready)
+│   └── index.html              # Interactive EDA Workbench (GitHub Pages ready)
 ├── inputs/                     # Ready-to-upload sample Verilog files
 │   ├── alu_8bit.v              # 34 I/O pins
-│   ├── soc_top.v               # 78 I/O pins
 │   ├── iot_sensor_hub.v        # 54 I/O pins (I2C, SPI, ADC, GPIO)
+│   ├── soc_top.v               # 78 I/O pins
 │   ├── riscv_mini_top.v        # 111 I/O pins
 │   └── aes128_top.v            # 120 I/O pins
 ├── rtl/
-│   ├── alu_8bit.v              # 8-bit ALU (34 I/O pins)
-│   ├── soc_top.v               # Multi-block Mini-SoC (78 I/O pins)
-│   ├── riscv_mini_top.v        # Mini RISC-V Core wrapper (107 I/O pins)
-│   ├── aes128_top.v            # AES-128 Crypto Engine wrapper (116 I/O pins)
+│   ├── alu_8bit.v
+│   ├── soc_top.v
+│   ├── riscv_mini_top.v
+│   ├── aes128_top.v
 │   └── tb/
-│       ├── tb_alu_8bit.v       # Self-checking testbench
-│       └── tb_soc_top.v        # Self-checking testbench
+│       ├── tb_alu_8bit.v
+│       └── tb_soc_top.v
 ├── src/
 │   ├── verilog_parser.py       # Verilog RTL & Yosys JSON extractor
 │   ├── floorplan.py            # Die/core bounds, blocks, slots, DRC rules
 │   ├── pin_optimizer.py        # Random, Sequential, Greedy & Simulated Annealing
 │   ├── metrics.py              # HPWL, Elmore RC delay, crossings, violations
 │   ├── exporters.py            # OpenROAD TCL, DEF 5.8, CSV/JSON exporters
-│   └── visualizer.py           # Static SVG & batch HTML dashboard generator
+│   └── visualizer.py           # SVG & batch HTML dashboard generator
 ├── openroad_flow/
 │   ├── synth.ys                # Yosys synthesis script
 │   ├── run_openroad.tcl        # OpenROAD floorplan/pin/route/STA script
 │   └── run_all.sh              # One-click runner for Linux / WSL2 / Docker
-├── docs/
-│   └── VPD_Presentation.pptx   # Project presentation
 ├── outputs/                    # Generated TCL, DEF, CSV, JSON, SVG & dashboard
-├── launch_studio.py            # Opens PinOpt Studio in your default browser
-├── run_project.py              # Runs all benchmarks & generates outputs/
+├── launch_studio.py            # Opens the EDA workbench in your default browser
+├── run_project.py              # Runs all benchmarks & regenerates outputs/
+├── LICENSE                     # MIT License
 └── .gitignore
 ```
 
@@ -67,17 +87,16 @@ VPD-Project/
 
 ## Quick Start
 
-### 1. Launch the Live Interactive Studio (Best for Demos)
+### 1. Launch the Interactive EDA Workbench
 ```bash
 python launch_studio.py
 ```
-*(Or simply double-click `studio/index.html` in any browser!)*
+*(Or open `studio/index.html` directly in any browser and upload a `.v` or `.json` file from `inputs/`.)*
 
-### 2. Run the Full Python Batch Pipeline (All 4 Benchmarks)
+### 2. Run the Python Batch Pipeline
 ```bash
 python run_project.py
 ```
-Generated reports and OpenROAD files are saved under `outputs/`.
 
 ### 3. Run Verilog Functional Simulations (Icarus Verilog)
 ```bash
