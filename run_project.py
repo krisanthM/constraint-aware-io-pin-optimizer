@@ -17,6 +17,7 @@ Runs:
 from __future__ import annotations
 
 import argparse
+import webbrowser
 from pathlib import Path
 from typing import Dict, List
 
@@ -142,10 +143,17 @@ def run_benchmark(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Constraint-Aware Automated I/O Pin Assignment Framework")
+    parser.add_argument("--studio", action="store_true", help="Open the interactive PinOpt EDA workbench in your browser")
     parser.add_argument("--iterations", type=int, default=8000, help="Simulated annealing iterations per design")
     parser.add_argument("--yosys-json", type=str, default=None, help="Optional Yosys write_json netlist path")
     parser.add_argument("--top", type=str, default=None, help="Top module name when using --yosys-json")
     args = parser.parse_args()
+
+    if args.studio:
+        studio_html = ROOT / "studio" / "index.html"
+        print(f"Opening PinOpt EDA Workbench: {studio_html}")
+        webbrowser.open(studio_html.as_uri())
+        return
 
     results: List[Dict] = []
     if args.yosys_json:

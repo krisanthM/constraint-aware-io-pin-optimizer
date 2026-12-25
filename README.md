@@ -77,8 +77,7 @@ constraint-aware-io-pin-optimizer/
 │   ├── run_openroad.tcl        # OpenROAD floorplan/pin/route/STA script
 │   └── run_all.sh              # One-click runner for Linux / WSL2 / Docker
 ├── outputs/                    # Generated TCL, DEF, CSV, JSON, SVG & dashboard
-├── launch_studio.py            # Opens the EDA workbench in your default browser
-├── run_project.py              # Runs all benchmarks & regenerates outputs/
+├── run_project.py              # CLI runner (--studio launches the EDA workbench)
 ├── LICENSE                     # MIT License
 └── .gitignore
 ```
@@ -89,7 +88,7 @@ constraint-aware-io-pin-optimizer/
 
 ### 1. Launch the Interactive EDA Workbench
 ```bash
-python launch_studio.py
+python run_project.py --studio
 ```
 *(Or open `studio/index.html` directly in any browser and upload a `.v` or `.json` file from `inputs/`.)*
 
