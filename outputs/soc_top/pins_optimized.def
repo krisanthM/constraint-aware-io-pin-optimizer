@@ -1,0 +1,245 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN soc_top ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 260000 260000 ) ;
+
+PINS 78 ;
+  - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 170714 0 ) N ;
+  - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 162571 0 ) N ;
+  - scan_en + NET scan_en + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 64857 0 ) N ;
+  - mode_sel[1] + NET mode_sel[1] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 40429 0 ) N ;
+  - mode_sel[0] + NET mode_sel[0] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 48571 0 ) N ;
+  - irq_in + NET irq_in + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 73000 ) E ;
+  - irq_ack + NET irq_ack + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 64857 ) E ;
+  - alu_en + NET alu_en + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 138143 ) E ;
+  - alu_a[7] + NET alu_a[7] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 195143 ) E ;
+  - alu_a[6] + NET alu_a[6] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 211429 ) E ;
+  - alu_a[5] + NET alu_a[5] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 178857 ) E ;
+  - alu_a[4] + NET alu_a[4] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 32286 260000 ) S ;
+  - alu_a[3] + NET alu_a[3] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 24143 260000 ) S ;
+  - alu_a[2] + NET alu_a[2] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 235857 ) E ;
+  - alu_a[1] + NET alu_a[1] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 187000 ) E ;
+  - alu_a[0] + NET alu_a[0] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 203286 ) E ;
+  - alu_b[7] + NET alu_b[7] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 48571 260000 ) S ;
+  - alu_b[6] + NET alu_b[6] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 56714 260000 ) S ;
+  - alu_b[5] + NET alu_b[5] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 73000 260000 ) S ;
+  - alu_b[4] + NET alu_b[4] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 64857 260000 ) S ;
+  - alu_b[3] + NET alu_b[3] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 97429 260000 ) S ;
+  - alu_b[2] + NET alu_b[2] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 81143 260000 ) S ;
+  - alu_b[1] + NET alu_b[1] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 89286 260000 ) S ;
+  - alu_b[0] + NET alu_b[0] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 40429 260000 ) S ;
+  - alu_op[2] + NET alu_op[2] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 219571 ) E ;
+  - alu_op[1] + NET alu_op[1] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 227714 ) E ;
+  - alu_op[0] + NET alu_op[0] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 244000 ) E ;
+  - alu_out[7] + NET alu_out[7] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 113714 ) E ;
+  - alu_out[6] + NET alu_out[6] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 154429 ) E ;
+  - alu_out[5] + NET alu_out[5] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 130000 ) E ;
+  - alu_out[4] + NET alu_out[4] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 146286 ) E ;
+  - alu_out[3] + NET alu_out[3] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 121857 ) W ;
+  - alu_out[2] + NET alu_out[2] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 121857 ) E ;
+  - alu_out[1] + NET alu_out[1] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 130000 ) W ;
+  - alu_out[0] + NET alu_out[0] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 138143 ) W ;
+  - alu_carry + NET alu_carry + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 162571 ) E ;
+  - alu_zero + NET alu_zero + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 0 170714 ) E ;
+  - mem_we + NET mem_we + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 146286 ) W ;
+  - mem_re + NET mem_re + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 219571 260000 ) S ;
+  - mem_addr[3] + NET mem_addr[3] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 195143 ) W ;
+  - mem_addr[2] + NET mem_addr[2] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 219571 ) W ;
+  - mem_addr[1] + NET mem_addr[1] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 203286 ) W ;
+  - mem_addr[0] + NET mem_addr[0] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 211429 ) W ;
+  - mem_wdata[7] + NET mem_wdata[7] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 227714 ) W ;
+  - mem_wdata[6] + NET mem_wdata[6] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 227714 260000 ) S ;
+  - mem_wdata[5] + NET mem_wdata[5] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 235857 ) W ;
+  - mem_wdata[4] + NET mem_wdata[4] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 170714 260000 ) S ;
+  - mem_wdata[3] + NET mem_wdata[3] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 211429 260000 ) S ;
+  - mem_wdata[2] + NET mem_wdata[2] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 146286 260000 ) S ;
+  - mem_wdata[1] + NET mem_wdata[1] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 162571 260000 ) S ;
+  - mem_wdata[0] + NET mem_wdata[0] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 154429 260000 ) S ;
+  - mem_rdata[7] + NET mem_rdata[7] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 178857 260000 ) S ;
+  - mem_rdata[6] + NET mem_rdata[6] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 154429 ) W ;
+  - mem_rdata[5] + NET mem_rdata[5] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 187000 ) W ;
+  - mem_rdata[4] + NET mem_rdata[4] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 178857 ) W ;
+  - mem_rdata[3] + NET mem_rdata[3] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 195143 260000 ) S ;
+  - mem_rdata[2] + NET mem_rdata[2] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 170714 ) W ;
+  - mem_rdata[1] + NET mem_rdata[1] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 162571 ) W ;
+  - mem_rdata[0] + NET mem_rdata[0] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 203286 260000 ) S ;
+  - mem_ready + NET mem_ready + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 187000 260000 ) S ;
+  - uart_rx + NET uart_rx + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 97429 ) W ;
+  - uart_tx_start + NET uart_tx_start + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 56714 ) W ;
+  - uart_tx + NET uart_tx + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 113714 ) W ;
+  - uart_tx_busy + NET uart_tx_busy + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 89286 ) W ;
+  - uart_rx_valid + NET uart_rx_valid + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 260000 105571 ) W ;
+  - spi_en + NET spi_en + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 219571 0 ) N ;
+  - spi_miso + NET spi_miso + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 211429 0 ) N ;
+  - spi_sclk + NET spi_sclk + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 195143 0 ) N ;
+  - spi_cs_n + NET spi_cs_n + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 178857 0 ) N ;
+  - spi_mosi + NET spi_mosi + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 154429 0 ) N ;
+  - spi_done + NET spi_done + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 187000 0 ) N ;
+  - tmr_en + NET tmr_en + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 89286 0 ) N ;
+  - pwm_duty[3] + NET pwm_duty[3] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 146286 0 ) N ;
+  - pwm_duty[2] + NET pwm_duty[2] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 121857 0 ) N ;
+  - pwm_duty[1] + NET pwm_duty[1] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 113714 0 ) N ;
+  - pwm_duty[0] + NET pwm_duty[0] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 130000 0 ) N ;
+  - pwm_out + NET pwm_out + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 138143 0 ) N ;
+  - tmr_overflow + NET tmr_overflow + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 97429 0 ) N ;
+END PINS
+
+END DESIGN

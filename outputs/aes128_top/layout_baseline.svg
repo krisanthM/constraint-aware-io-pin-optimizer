@@ -1,0 +1,257 @@
+<svg viewBox="0 0 480 480" width="100%" style="max-width:480px;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;" xmlns="http://www.w3.org/2000/svg">
+<text x="240.0" y="24" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#0f172a">aes128_top — Sequential Baseline</text>
+<rect x="58.0" y="58.0" width="364.0" height="364.0" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+<rect x="71.4" y="71.4" width="337.2" height="337.2" fill="#f1f5f9" stroke="#64748b" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="240.0" y="470" text-anchor="middle" font-size="10" fill="#64748b" font-family="Segoe UI,Arial,sans-serif">SOUTH (metal2)</text>
+<text x="240.0" y="42" text-anchor="middle" font-size="10" fill="#64748b" font-family="Segoe UI,Arial,sans-serif">NORTH (metal2)</text>
+<rect x="101.6" y="301.2" width="83.7" height="70.8" rx="5" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="1.6"/>
+<text x="143.4" y="340.6" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#2563eb">u_ctrl</text>
+<rect x="101.6" y="108.0" width="109.4" height="96.6" rx="5" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="1.6"/>
+<text x="156.3" y="160.3" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#16a34a">u_keyexp</text>
+<rect x="262.5" y="108.0" width="109.4" height="96.6" rx="5" fill="#dc2626" fill-opacity="0.16" stroke="#dc2626" stroke-width="1.6"/>
+<text x="317.2" y="160.3" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#dc2626">u_sbox</text>
+<rect x="194.9" y="227.1" width="90.1" height="64.4" rx="5" fill="#9333ea" fill-opacity="0.16" stroke="#9333ea" stroke-width="1.6"/>
+<text x="240.0" y="263.3" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#9333ea">u_mixcol</text>
+<rect x="272.2" y="301.2" width="103.0" height="70.8" rx="5" fill="#ea580c" fill-opacity="0.16" stroke="#ea580c" stroke-width="1.6"/>
+<text x="323.7" y="340.6" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#ea580c">u_outbuf</text>
+<line x1="73.3" y1="422.0" x2="236.1" y2="249.0" stroke="#2563eb" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="81.1" y1="422.0" x2="236.1" y2="249.0" stroke="#2563eb" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="88.8" y1="422.0" x2="143.4" y2="336.6" stroke="#2563eb" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="96.6" y1="422.0" x2="143.4" y2="336.6" stroke="#2563eb" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="104.3" y1="422.0" x2="143.4" y2="336.6" stroke="#2563eb" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="112.1" y1="422.0" x2="143.4" y2="336.6" stroke="#2563eb" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="119.8" y1="422.0" x2="143.4" y2="336.6" stroke="#2563eb" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="127.6" y1="422.0" x2="143.4" y2="336.6" stroke="#2563eb" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="135.3" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="143.1" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="150.8" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="158.6" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="166.4" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="174.1" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="181.9" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="189.6" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="197.4" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="205.1" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="212.9" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="220.6" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="228.4" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="236.1" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="243.9" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="251.6" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="259.4" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="267.1" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="274.9" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="282.6" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="290.4" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="298.1" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="305.9" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="313.6" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="321.4" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="329.2" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="336.9" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="344.7" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="352.4" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="360.2" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="367.9" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="375.7" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="383.4" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="391.2" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="398.9" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="406.7" y1="422.0" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="406.7" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="398.9" x2="156.3" y2="156.3" stroke="#16a34a" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="391.2" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="383.4" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="375.7" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="367.9" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="360.2" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="352.4" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="344.7" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="336.9" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="329.2" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="321.4" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="313.6" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="305.9" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="298.1" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="290.4" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="282.6" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="274.9" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="267.1" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="259.4" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="251.6" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="243.9" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="236.1" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="228.4" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="220.6" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="212.9" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="205.1" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="197.4" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="189.6" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="181.9" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="174.1" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="166.4" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="158.6" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="150.8" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="143.1" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="135.3" x2="317.2" y2="156.3" stroke="#dc2626" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="127.6" x2="240.0" y2="259.3" stroke="#9333ea" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="119.8" x2="240.0" y2="259.3" stroke="#9333ea" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="112.1" x2="240.0" y2="259.3" stroke="#9333ea" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="104.3" x2="240.0" y2="259.3" stroke="#9333ea" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="96.6" x2="240.0" y2="259.3" stroke="#9333ea" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="88.8" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="81.1" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="422.0" y1="73.3" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="406.7" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="398.9" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="391.2" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="383.4" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="375.7" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="367.9" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="360.2" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="352.4" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="344.7" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="336.9" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="329.2" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="321.4" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="313.6" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="305.9" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="298.1" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="290.4" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="282.6" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="274.9" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="267.1" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="259.4" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="251.6" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="243.9" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="236.1" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="228.4" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="220.6" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="212.9" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="205.1" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="197.4" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="189.6" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="181.9" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="174.1" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<line x1="166.4" y1="58.0" x2="323.7" y2="336.6" stroke="#ea580c" stroke-opacity="0.38" stroke-width="1.15"/>
+<circle cx="73.3" cy="422.0" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1"><title>clk (input) | S (16.0,0.0) um | metal2 -&gt; u_ctrl,u_keyexp,u_sbox,u_mixcol,u_outbuf</title></circle>
+<circle cx="81.1" cy="422.0" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1"><title>rst_n (input) | S (24.1,0.0) um | metal2 -&gt; u_ctrl,u_keyexp,u_sbox,u_mixcol,u_outbuf</title></circle>
+<circle cx="88.8" cy="422.0" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1"><title>start (input) | S (32.2,0.0) um | metal2 -&gt; u_ctrl</title></circle>
+<circle cx="96.6" cy="422.0" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1"><title>enc_dec_n (input) | S (40.3,0.0) um | metal2 -&gt; u_ctrl</title></circle>
+<circle cx="104.3" cy="422.0" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1"><title>key_mode[1] (input) | S (48.4,0.0) um | metal2 -&gt; u_ctrl</title></circle>
+<circle cx="112.1" cy="422.0" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1"><title>key_mode[0] (input) | S (56.5,0.0) um | metal2 -&gt; u_ctrl</title></circle>
+<circle cx="119.8" cy="422.0" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1"><title>busy (output) | S (64.6,0.0) um | metal2 -&gt; u_ctrl</title></circle>
+<circle cx="127.6" cy="422.0" r="4.0" fill="#2563eb" stroke="#ffffff" stroke-width="1"><title>round_active (output) | S (72.7,0.0) um | metal2 -&gt; u_ctrl</title></circle>
+<circle cx="135.3" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[31] (input) | S (80.7,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="143.1" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[30] (input) | S (88.8,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="150.8" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[29] (input) | S (96.9,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="158.6" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[28] (input) | S (105.0,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="166.4" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[27] (input) | S (113.1,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="174.1" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[26] (input) | S (121.2,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="181.9" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[25] (input) | S (129.3,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="189.6" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[24] (input) | S (137.4,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="197.4" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[23] (input) | S (145.5,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="205.1" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[22] (input) | S (153.6,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="212.9" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[21] (input) | S (161.7,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="220.6" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[20] (input) | S (169.8,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="228.4" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[19] (input) | S (177.9,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="236.1" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[18] (input) | S (186.0,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="243.9" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[17] (input) | S (194.0,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="251.6" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[16] (input) | S (202.1,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="259.4" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[15] (input) | S (210.2,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="267.1" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[14] (input) | S (218.3,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="274.9" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[13] (input) | S (226.4,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="282.6" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[12] (input) | S (234.5,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="290.4" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[11] (input) | S (242.6,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="298.1" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[10] (input) | S (250.7,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="305.9" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[9] (input) | S (258.8,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="313.6" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[8] (input) | S (266.9,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="321.4" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[7] (input) | S (275.0,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="329.2" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[6] (input) | S (283.1,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="336.9" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[5] (input) | S (291.2,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="344.7" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[4] (input) | S (299.3,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="352.4" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[3] (input) | S (307.3,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="360.2" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[2] (input) | S (315.4,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="367.9" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[1] (input) | S (323.5,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="375.7" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_in[0] (input) | S (331.6,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="383.4" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_load (input) | S (339.7,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="391.2" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>key_ready (output) | S (347.8,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="398.9" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>round_idx[3] (output) | S (355.9,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="406.7" cy="422.0" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>round_idx[2] (output) | S (364.0,0.0) um | metal2 -&gt; u_keyexp</title></circle>
+<circle cx="422.0" cy="406.7" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>round_idx[1] (output) | E (380.0,16.0) um | metal3 -&gt; u_keyexp</title></circle>
+<circle cx="422.0" cy="398.9" r="4.0" fill="#16a34a" stroke="#ffffff" stroke-width="1"><title>round_idx[0] (output) | E (380.0,24.1) um | metal3 -&gt; u_keyexp</title></circle>
+<circle cx="422.0" cy="391.2" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[31] (input) | E (380.0,32.2) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="383.4" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[30] (input) | E (380.0,40.3) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="375.7" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[29] (input) | E (380.0,48.4) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="367.9" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[28] (input) | E (380.0,56.5) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="360.2" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[27] (input) | E (380.0,64.6) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="352.4" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[26] (input) | E (380.0,72.7) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="344.7" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[25] (input) | E (380.0,80.7) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="336.9" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[24] (input) | E (380.0,88.8) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="329.2" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[23] (input) | E (380.0,96.9) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="321.4" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[22] (input) | E (380.0,105.0) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="313.6" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[21] (input) | E (380.0,113.1) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="305.9" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[20] (input) | E (380.0,121.2) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="298.1" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[19] (input) | E (380.0,129.3) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="290.4" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[18] (input) | E (380.0,137.4) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="282.6" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[17] (input) | E (380.0,145.5) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="274.9" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[16] (input) | E (380.0,153.6) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="267.1" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[15] (input) | E (380.0,161.7) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="259.4" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[14] (input) | E (380.0,169.8) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="251.6" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[13] (input) | E (380.0,177.9) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="243.9" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[12] (input) | E (380.0,186.0) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="236.1" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[11] (input) | E (380.0,194.0) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="228.4" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[10] (input) | E (380.0,202.1) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="220.6" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[9] (input) | E (380.0,210.2) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="212.9" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[8] (input) | E (380.0,218.3) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="205.1" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[7] (input) | E (380.0,226.4) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="197.4" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[6] (input) | E (380.0,234.5) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="189.6" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[5] (input) | E (380.0,242.6) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="181.9" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[4] (input) | E (380.0,250.7) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="174.1" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[3] (input) | E (380.0,258.8) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="166.4" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[2] (input) | E (380.0,266.9) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="158.6" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[1] (input) | E (380.0,275.0) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="150.8" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_in[0] (input) | E (380.0,283.1) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="143.1" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_valid_in (input) | E (380.0,291.2) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="135.3" r="4.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"><title>data_ready_in (output) | E (380.0,299.3) um | metal3 -&gt; u_sbox</title></circle>
+<circle cx="422.0" cy="127.6" r="4.0" fill="#9333ea" stroke="#ffffff" stroke-width="1"><title>mix_parity[3] (output) | E (380.0,307.3) um | metal3 -&gt; u_mixcol</title></circle>
+<circle cx="422.0" cy="119.8" r="4.0" fill="#9333ea" stroke="#ffffff" stroke-width="1"><title>mix_parity[2] (output) | E (380.0,315.4) um | metal3 -&gt; u_mixcol</title></circle>
+<circle cx="422.0" cy="112.1" r="4.0" fill="#9333ea" stroke="#ffffff" stroke-width="1"><title>mix_parity[1] (output) | E (380.0,323.5) um | metal3 -&gt; u_mixcol</title></circle>
+<circle cx="422.0" cy="104.3" r="4.0" fill="#9333ea" stroke="#ffffff" stroke-width="1"><title>mix_parity[0] (output) | E (380.0,331.6) um | metal3 -&gt; u_mixcol</title></circle>
+<circle cx="422.0" cy="96.6" r="4.0" fill="#9333ea" stroke="#ffffff" stroke-width="1"><title>bypass_mix (input) | E (380.0,339.7) um | metal3 -&gt; u_mixcol</title></circle>
+<circle cx="422.0" cy="88.8" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[31] (output) | E (380.0,347.8) um | metal3 -&gt; u_outbuf</title></circle>
+<circle cx="422.0" cy="81.1" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[30] (output) | E (380.0,355.9) um | metal3 -&gt; u_outbuf</title></circle>
+<circle cx="422.0" cy="73.3" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[29] (output) | E (380.0,364.0) um | metal3 -&gt; u_outbuf</title></circle>
+<circle cx="406.7" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[28] (output) | N (364.0,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="398.9" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[27] (output) | N (355.9,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="391.2" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[26] (output) | N (347.8,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="383.4" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[25] (output) | N (339.7,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="375.7" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[24] (output) | N (331.6,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="367.9" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[23] (output) | N (323.5,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="360.2" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[22] (output) | N (315.4,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="352.4" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[21] (output) | N (307.3,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="344.7" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[20] (output) | N (299.3,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="336.9" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[19] (output) | N (291.2,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="329.2" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[18] (output) | N (283.1,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="321.4" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[17] (output) | N (275.0,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="313.6" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[16] (output) | N (266.9,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="305.9" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[15] (output) | N (258.8,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="298.1" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[14] (output) | N (250.7,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="290.4" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[13] (output) | N (242.6,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="282.6" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[12] (output) | N (234.5,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="274.9" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[11] (output) | N (226.4,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="267.1" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[10] (output) | N (218.3,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="259.4" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[9] (output) | N (210.2,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="251.6" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[8] (output) | N (202.1,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="243.9" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[7] (output) | N (194.0,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="236.1" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[6] (output) | N (186.0,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="228.4" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[5] (output) | N (177.9,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="220.6" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[4] (output) | N (169.8,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="212.9" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[3] (output) | N (161.7,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="205.1" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[2] (output) | N (153.6,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="197.4" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[1] (output) | N (145.5,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="189.6" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_out[0] (output) | N (137.4,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="181.9" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_valid_out (output) | N (129.3,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="174.1" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>data_ready_out (input) | N (121.2,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+<circle cx="166.4" cy="58.0" r="4.0" fill="#ea580c" stroke="#ffffff" stroke-width="1"><title>done_irq (output) | N (113.1,380.0) um | metal2 -&gt; u_outbuf</title></circle>
+</svg>

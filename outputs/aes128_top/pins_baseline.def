@@ -1,0 +1,371 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN aes128_top ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 380000 380000 ) ;
+
+PINS 120 ;
+  - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 16000 0 ) N ;
+  - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 24093 0 ) N ;
+  - start + NET start + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 32186 0 ) N ;
+  - enc_dec_n + NET enc_dec_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 40279 0 ) N ;
+  - key_mode[1] + NET key_mode[1] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 48372 0 ) N ;
+  - key_mode[0] + NET key_mode[0] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 56465 0 ) N ;
+  - busy + NET busy + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 64558 0 ) N ;
+  - round_active + NET round_active + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 72651 0 ) N ;
+  - key_in[31] + NET key_in[31] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 80744 0 ) N ;
+  - key_in[30] + NET key_in[30] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 88837 0 ) N ;
+  - key_in[29] + NET key_in[29] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 96930 0 ) N ;
+  - key_in[28] + NET key_in[28] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 105023 0 ) N ;
+  - key_in[27] + NET key_in[27] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 113116 0 ) N ;
+  - key_in[26] + NET key_in[26] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 121209 0 ) N ;
+  - key_in[25] + NET key_in[25] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 129302 0 ) N ;
+  - key_in[24] + NET key_in[24] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 137395 0 ) N ;
+  - key_in[23] + NET key_in[23] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 145488 0 ) N ;
+  - key_in[22] + NET key_in[22] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 153581 0 ) N ;
+  - key_in[21] + NET key_in[21] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 161674 0 ) N ;
+  - key_in[20] + NET key_in[20] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 169767 0 ) N ;
+  - key_in[19] + NET key_in[19] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 177860 0 ) N ;
+  - key_in[18] + NET key_in[18] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 185953 0 ) N ;
+  - key_in[17] + NET key_in[17] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 194047 0 ) N ;
+  - key_in[16] + NET key_in[16] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 202140 0 ) N ;
+  - key_in[15] + NET key_in[15] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 210233 0 ) N ;
+  - key_in[14] + NET key_in[14] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 218326 0 ) N ;
+  - key_in[13] + NET key_in[13] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 226419 0 ) N ;
+  - key_in[12] + NET key_in[12] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 234512 0 ) N ;
+  - key_in[11] + NET key_in[11] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 242605 0 ) N ;
+  - key_in[10] + NET key_in[10] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 250698 0 ) N ;
+  - key_in[9] + NET key_in[9] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 258791 0 ) N ;
+  - key_in[8] + NET key_in[8] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 266884 0 ) N ;
+  - key_in[7] + NET key_in[7] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 274977 0 ) N ;
+  - key_in[6] + NET key_in[6] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 283070 0 ) N ;
+  - key_in[5] + NET key_in[5] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 291163 0 ) N ;
+  - key_in[4] + NET key_in[4] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 299256 0 ) N ;
+  - key_in[3] + NET key_in[3] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 307349 0 ) N ;
+  - key_in[2] + NET key_in[2] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 315442 0 ) N ;
+  - key_in[1] + NET key_in[1] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 323535 0 ) N ;
+  - key_in[0] + NET key_in[0] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 331628 0 ) N ;
+  - key_load + NET key_load + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 339721 0 ) N ;
+  - key_ready + NET key_ready + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 347814 0 ) N ;
+  - round_idx[3] + NET round_idx[3] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 355907 0 ) N ;
+  - round_idx[2] + NET round_idx[2] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 364000 0 ) N ;
+  - round_idx[1] + NET round_idx[1] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 16000 ) W ;
+  - round_idx[0] + NET round_idx[0] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 24093 ) W ;
+  - data_in[31] + NET data_in[31] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 32186 ) W ;
+  - data_in[30] + NET data_in[30] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 40279 ) W ;
+  - data_in[29] + NET data_in[29] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 48372 ) W ;
+  - data_in[28] + NET data_in[28] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 56465 ) W ;
+  - data_in[27] + NET data_in[27] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 64558 ) W ;
+  - data_in[26] + NET data_in[26] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 72651 ) W ;
+  - data_in[25] + NET data_in[25] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 80744 ) W ;
+  - data_in[24] + NET data_in[24] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 88837 ) W ;
+  - data_in[23] + NET data_in[23] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 96930 ) W ;
+  - data_in[22] + NET data_in[22] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 105023 ) W ;
+  - data_in[21] + NET data_in[21] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 113116 ) W ;
+  - data_in[20] + NET data_in[20] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 121209 ) W ;
+  - data_in[19] + NET data_in[19] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 129302 ) W ;
+  - data_in[18] + NET data_in[18] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 137395 ) W ;
+  - data_in[17] + NET data_in[17] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 145488 ) W ;
+  - data_in[16] + NET data_in[16] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 153581 ) W ;
+  - data_in[15] + NET data_in[15] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 161674 ) W ;
+  - data_in[14] + NET data_in[14] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 169767 ) W ;
+  - data_in[13] + NET data_in[13] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 177860 ) W ;
+  - data_in[12] + NET data_in[12] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 185953 ) W ;
+  - data_in[11] + NET data_in[11] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 194047 ) W ;
+  - data_in[10] + NET data_in[10] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 202140 ) W ;
+  - data_in[9] + NET data_in[9] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 210233 ) W ;
+  - data_in[8] + NET data_in[8] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 218326 ) W ;
+  - data_in[7] + NET data_in[7] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 226419 ) W ;
+  - data_in[6] + NET data_in[6] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 234512 ) W ;
+  - data_in[5] + NET data_in[5] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 242605 ) W ;
+  - data_in[4] + NET data_in[4] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 250698 ) W ;
+  - data_in[3] + NET data_in[3] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 258791 ) W ;
+  - data_in[2] + NET data_in[2] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 266884 ) W ;
+  - data_in[1] + NET data_in[1] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 274977 ) W ;
+  - data_in[0] + NET data_in[0] + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 283070 ) W ;
+  - data_valid_in + NET data_valid_in + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 291163 ) W ;
+  - data_ready_in + NET data_ready_in + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 299256 ) W ;
+  - mix_parity[3] + NET mix_parity[3] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 307349 ) W ;
+  - mix_parity[2] + NET mix_parity[2] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 315442 ) W ;
+  - mix_parity[1] + NET mix_parity[1] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 323535 ) W ;
+  - mix_parity[0] + NET mix_parity[0] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 331628 ) W ;
+  - bypass_mix + NET bypass_mix + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 339721 ) W ;
+  - data_out[31] + NET data_out[31] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 347814 ) W ;
+  - data_out[30] + NET data_out[30] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 355907 ) W ;
+  - data_out[29] + NET data_out[29] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal3 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 380000 364000 ) W ;
+  - data_out[28] + NET data_out[28] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 364000 380000 ) S ;
+  - data_out[27] + NET data_out[27] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 355907 380000 ) S ;
+  - data_out[26] + NET data_out[26] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 347814 380000 ) S ;
+  - data_out[25] + NET data_out[25] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 339721 380000 ) S ;
+  - data_out[24] + NET data_out[24] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 331628 380000 ) S ;
+  - data_out[23] + NET data_out[23] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 323535 380000 ) S ;
+  - data_out[22] + NET data_out[22] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 315442 380000 ) S ;
+  - data_out[21] + NET data_out[21] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 307349 380000 ) S ;
+  - data_out[20] + NET data_out[20] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 299256 380000 ) S ;
+  - data_out[19] + NET data_out[19] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 291163 380000 ) S ;
+  - data_out[18] + NET data_out[18] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 283070 380000 ) S ;
+  - data_out[17] + NET data_out[17] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 274977 380000 ) S ;
+  - data_out[16] + NET data_out[16] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 266884 380000 ) S ;
+  - data_out[15] + NET data_out[15] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 258791 380000 ) S ;
+  - data_out[14] + NET data_out[14] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 250698 380000 ) S ;
+  - data_out[13] + NET data_out[13] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 242605 380000 ) S ;
+  - data_out[12] + NET data_out[12] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 234512 380000 ) S ;
+  - data_out[11] + NET data_out[11] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 226419 380000 ) S ;
+  - data_out[10] + NET data_out[10] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 218326 380000 ) S ;
+  - data_out[9] + NET data_out[9] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 210233 380000 ) S ;
+  - data_out[8] + NET data_out[8] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 202140 380000 ) S ;
+  - data_out[7] + NET data_out[7] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 194047 380000 ) S ;
+  - data_out[6] + NET data_out[6] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 185953 380000 ) S ;
+  - data_out[5] + NET data_out[5] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 177860 380000 ) S ;
+  - data_out[4] + NET data_out[4] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 169767 380000 ) S ;
+  - data_out[3] + NET data_out[3] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 161674 380000 ) S ;
+  - data_out[2] + NET data_out[2] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 153581 380000 ) S ;
+  - data_out[1] + NET data_out[1] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 145488 380000 ) S ;
+  - data_out[0] + NET data_out[0] + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 137395 380000 ) S ;
+  - data_valid_out + NET data_valid_out + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 129302 380000 ) S ;
+  - data_ready_out + NET data_ready_out + DIRECTION INPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 121209 380000 ) S ;
+  - done_irq + NET done_irq + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER metal2 ( -250 -500 ) ( 250 500 )
+    + FIXED ( 113116 380000 ) S ;
+END PINS
+
+END DESIGN

@@ -1,0 +1,82 @@
+[
+  {
+    "strategy": "Random Baseline",
+    "total_hpwl_um": 3412.52,
+    "weighted_hpwl_um": 3914.78,
+    "avg_wire_length_um": 100.37,
+    "max_wire_length_um": 145.92,
+    "est_worst_delay_ps": 9.86,
+    "est_avg_delay_ps": 7.69,
+    "bus_spread_avg_um": 249.92,
+    "flyline_crossings": 63,
+    "edge_counts": {
+      "N": 10,
+      "S": 7,
+      "E": 9,
+      "W": 8
+    },
+    "edge_balance_std": 1.12,
+    "violations": 0,
+    "violation_details": []
+  },
+  {
+    "strategy": "Sequential Baseline",
+    "total_hpwl_um": 2414.13,
+    "weighted_hpwl_um": 2851.64,
+    "avg_wire_length_um": 71.0,
+    "max_wire_length_um": 109.07,
+    "est_worst_delay_ps": 8.1,
+    "est_avg_delay_ps": 6.3,
+    "bus_spread_avg_um": 59.75,
+    "flyline_crossings": 0,
+    "edge_counts": {
+      "N": 8,
+      "S": 13,
+      "E": 13,
+      "W": 0
+    },
+    "edge_balance_std": 5.32,
+    "violations": 0,
+    "violation_details": []
+  },
+  {
+    "strategy": "Greedy Connectivity",
+    "total_hpwl_um": 2239.13,
+    "weighted_hpwl_um": 2511.64,
+    "avg_wire_length_um": 65.86,
+    "max_wire_length_um": 89.6,
+    "est_worst_delay_ps": 7.18,
+    "est_avg_delay_ps": 6.06,
+    "bus_spread_avg_um": 177.17,
+    "flyline_crossings": 0,
+    "edge_counts": {
+      "N": 9,
+      "S": 12,
+      "E": 7,
+      "W": 6
+    },
+    "edge_balance_std": 2.29,
+    "violations": 0,
+    "violation_details": []
+  },
+  {
+    "strategy": "Simulated Annealing (Proposed)",
+    "total_hpwl_um": 2311.4,
+    "weighted_hpwl_um": 2583.9,
+    "avg_wire_length_um": 67.98,
+    "max_wire_length_um": 100.73,
+    "est_worst_delay_ps": 7.7,
+    "est_avg_delay_ps": 6.16,
+    "bus_spread_avg_um": 58.0,
+    "flyline_crossings": 0,
+    "edge_counts": {
+      "N": 9,
+      "S": 8,
+      "E": 9,
+      "W": 8
+    },
+    "edge_balance_std": 0.5,
+    "violations": 0,
+    "violation_details": []
+  }
+]

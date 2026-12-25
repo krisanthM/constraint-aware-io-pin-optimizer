@@ -1,0 +1,5 @@
+Strategy,Total_HPWL_um,Weighted_HPWL_um,Avg_WL_um,Max_WL_um,Est_Worst_Delay_ps,Est_Avg_Delay_ps,Bus_Spread_Avg_um,Flyline_Crossings,Edge_Balance_Std,Violations
+Random Baseline,35527.09,40123.86,292.57,552.16,30.57,17.15,545.75,1240,2.12,1
+Sequential Baseline,39259.13,44660.27,324.02,538.72,29.85,18.73,142.85,1079,18.0,0
+Greedy Connectivity,17166.6,20009.52,138.37,190.07,12.0,9.5,239.78,4,5.87,0
+Simulated Annealing (Proposed),17540.47,20431.33,141.85,246.72,14.78,9.67,192.7,7,0.71,0

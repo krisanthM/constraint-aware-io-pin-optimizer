@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PinOpt EDA — I/O Pin Assignment Workbench (OpenROAD-Compatible)</title>
+<style>
+  :root {
+    --bg: #14171c;
+    --panel: #1b2028;
+    --panel-alt: #161a21;
+    --border: #2c3340;
+    --text: #d6dde8;
+    --muted: #7f8a9c;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --err: #ef4444;
+    --m2: #38bdf8;
+    --m3: #e879f9;
+    --mono: 'Consolas', 'Cascadia Mono', 'Courier New', monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; font-size: 12px; }
+
+  /* Top Menu + Toolbar */
+  .menubar {
+    height: 30px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 10px; background: #101318; border-bottom: 1px solid var(--border);
+    font-size: 11.5px; color: #b7c2d0;
+  }
+  .menubar .left { display: flex; align-items: center; gap: 14px; }
+  .menubar .title { font-weight: 700; color: #e2e8f0; letter-spacing: 0.3px; font-family: var(--mono); }
+  .menubar .tag { font-family: var(--mono); font-size: 10.5px; color: #38bdf8; border: 1px solid #264863; background: #0f2030; padding: 1px 6px; border-radius: 3px; }
+  .toolbar {
+    height: 38px; display: flex; align-items: center; gap: 6px; padding: 0 10px;
+    background: var(--panel); border-bottom: 1px solid var(--border); flex-wrap: nowrap; overflow-x: auto;
+  }
+  .sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; flex-shrink: 0; }
+  .tbtn {
+    height: 26px; padding: 0 9px; border-radius: 3px; border: 1px solid var(--border);
+    background: #232a35; color: var(--text); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0;
+  }
+  .tbtn:hover { background: #2d3645; border-color: #4b5a73; }
+  .tbtn.primary { background: #0c4a6e; border-color: #0284c7; color: #e0f2fe; }
+  .tbtn.primary:hover { background: #075985; }
+  .tbtn.active { background: #1e3a5f; border-color: #38bdf8; color: #fff; }
+  .tbtn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Main Docked Layout */
+  .workspace {
+    height: calc(100% - 30px - 38px - 135px - 24px);
+    display: grid;
+    grid-template-columns: 235px 1fr 295px;
+    min-height: 260px;
+  }
+  .dock {
+    background: var(--panel); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .dock.right { border-right: none; border-left: 1px solid var(--border); }
+  .dock-hdr {
+    height: 26px; padding: 0 9px; display: flex; align-items: center; justify-content: space-between;
+    background: #161a21; border-bottom: 1px solid var(--border);
+    font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #9aa7ba;
+  }
+  .dock-body { padding: 8px; overflow-y: auto; flex: 1; }
+
+  /* Layers Panel */
+  .layer-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 3px 4px; border-radius: 3px; font-family: var(--mono); font-size: 11px;
+  }
+  .layer-row:hover { background: #222833; }
+  .layer-left { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 12px; height: 10px; border: 1px solid rgba(255,255,255,0.25); display: inline-block; flex-shrink: 0; }
+  .param-row { margin-bottom: 8px; }
+  .param-row label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 2px; font-family: var(--mono); }
+  .param-row label b { color: var(--text); }
+  input[type="range"] { width: 100%; height: 4px; accent-color: var(--accent); margin: 0; }
+
+  .lock-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 3px 4px; border-bottom: 1px solid #232934; font-family: var(--mono); font-size: 11px;
+  }
+  .lock-item select {
+    background: #11151b; color: var(--text); border: 1px solid var(--border);
+    font-family: var(--mono); font-size: 10.5px; padding: 1px 4px; border-radius: 2px;
+  }
+
+  /* Center CAD Viewport */
+  .viewport {
+    position: relative; background: #0a0c10; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  canvas#cadCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .empty-state {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(10, 12, 16, 0.92); z-index: 5;
+  }
+  .empty-box {
+    width: 440px; max-width: 90%; padding: 28px 24px; text-align: center;
+    border: 1.5px dashed #3b4b63; background: #12161d; border-radius: 4px;
+  }
+  .empty-box.drag { border-color: var(--accent); background: #13202e; }
+  .empty-box h2 { margin: 0 0 8px 0; font-size: 15px; font-family: var(--mono); color: #e2e8f0; }
+  .empty-box p { margin: 0 0 16px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .compare-bar {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    background: rgba(16, 19, 24, 0.92); border: 1px solid var(--border); border-radius: 4px;
+    padding: 5px 12px; display: none; align-items: center; gap: 10px; z-index: 4; font-family: var(--mono); font-size: 11px;
+  }
+  .compare-bar.show { display: flex; }
+
+  /* Right Inspector */
+  .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 10px; }
+  .mcell { background: #13171e; border: 1px solid var(--border); padding: 6px 7px; border-radius: 2px; }
+  .mcell .k { font-size: 10px; color: var(--muted); text-transform: uppercase; font-family: var(--mono); }
+  .mcell .v { font-size: 14px; font-weight: 700; font-family: var(--mono); margin-top: 2px; }
+  .mcell .d { font-size: 10px; font-family: var(--mono); margin-top: 1px; }
+  .ok { color: var(--ok); } .err { color: var(--err); } .warn { color: var(--warn); }
+  canvas#convCanvas { width: 100%; height: 95px; background: #0c0f14; border: 1px solid var(--border); display: block; margin-bottom: 8px; }
+  .pin-filter {
+    width: 100%; background: #101318; border: 1px solid var(--border); color: var(--text);
+    padding: 4px 6px; font-family: var(--mono); font-size: 11px; margin-bottom: 6px; border-radius: 2px;
+  }
+  .tbl-wrap { max-height: calc(100% - 250px); min-height: 120px; overflow-y: auto; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 10.5px; }
+  th, td { padding: 3px 5px; border-bottom: 1px solid #222732; text-align: left; white-space: nowrap; }
+  th { background: #141820; color: #8ea0b8; position: sticky; top: 0; }
+  tr:hover td { background: #1f2633; }
+
+  /* Bottom TCL Console */
+  .console-dock {
+    height: 135px; background: #0d1015; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column;
+  }
+  .console-log {
+    flex: 1; overflow-y: auto; padding: 6px 10px;
+    font-family: var(--mono); font-size: 11px; line-height: 1.48; color: #b7c4d6;
+  }
+  .log-info { color: #93c5fd; }
+  .log-ok { color: #4ade80; }
+  .log-warn { color: #fbbf24; }
+  .log-err { color: #f87171; }
+
+  /* Status Bar */
+  .statusbar {
+    height: 24px; background: #101318; border-top: 1px solid var(--border);
+    padding: 0 10px; display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 10.5px; color: #8e9cb0;
+  }
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 99; display: none;
+    background: rgba(13, 16, 21, 0.96); border: 1px solid var(--accent);
+    padding: 6px 8px; font-family: var(--mono); font-size: 10.5px; color: #e2e8f0;
+  }
+  @media print {
+    .menubar, .toolbar, .dock, .console-dock, .statusbar, .compare-bar { display: none !important; }
+    .workspace { display: block; height: 90vh; }
+  }
+</style>
+</head>
+<body>
+<!-- TOP MENU BAR -->
+<div class="menubar">
+  <div class="left">
+    <span class="title">PinOpt EDA</span>
+    <span class="tag">OpenROAD-Compatible • DEF 5.8</span>
+    <span id="hdrDesign" style="font-family:var(--mono);color:#9aa7ba;">No design loaded</span>
+  </div>
+  <div style="font-family:var(--mono);font-size:10.5px;color:#7f8a9c;">UNITS: µm (1000 DBU/µm) • Scroll: Zoom • Drag: Pan</div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <button class="tbtn primary" id="btnOpen">📂 Open Design (.v / .json)</button>
+  <input type="file" id="fileInput" accept=".v,.sv,.json" style="display:none;" />
+  <div class="sep"></div>
+  <button class="tbtn" id="btnRun" disabled>▶ Run SA Placement</button>
+  <button class="tbtn" id="btnBase" disabled>↺ Baseline</button>
+  <button class="tbtn" id="btnResetView" disabled>Fit Die</button>
+  <div class="sep"></div>
+  <button class="tbtn active" data-mode="opt" id="modeOpt">Optimized</button>
+  <button class="tbtn" data-mode="base" id="modeBase">Baseline</button>
+  <button class="tbtn" data-mode="cmp" id="modeCmp">Split Compare</button>
+  <div class="sep"></div>
+  <button class="tbtn" id="dlTcl" disabled>Export .tcl</button>
+  <button class="tbtn" id="dlDef" disabled>Export .def</button>
+  <button class="tbtn" id="dlCsv" disabled>Export .csv</button>
+  <button class="tbtn" id="btnPrint" disabled>Print Layout</button>
+</div>
+
+<!-- MAIN DOCKED WORKSPACE -->
+<div class="workspace">
+  <!-- LEFT: LAYERS & CONSTRAINTS -->
+  <div class="dock">
+    <div class="dock-hdr"><span>Layers (Tech Display)</span><span>VIS</span></div>
+    <div class="dock-body" style="flex:0 0 auto;border-bottom:1px solid var(--border);">
+      <div class="layer-row"><div class="layer-left"><span class="swatch" style="background:#38bdf8;"></span>metal2 (H / N-S)</div><input type="checkbox" id="lyrM2" checked /></div>
+      <div class="layer-row"><div class="layer-left"><span class="swatch" style="background:#e879f9;"></span>metal3 (V / E-W)</div><input type="checkbox" id="lyrM3" checked /></div>
+      <div class="layer-row"><div class="layer-left"><span class="swatch" style="background:#2dd4bf;"></span>flylines (Manhattan)</div><input type="checkbox" id="lyrNets" checked /></div>
+      <div class="layer-row"><div class="layer-left"><span class="swatch" style="background:#64748b;"></span>stdcell_rows / PDN</div><input type="checkbox" id="lyrGrid" checked /></div>
+      <div class="layer-row"><div class="layer-left"><span class="swatch" style="background:#f59e0b;"></span>macro_halo / keepout</div><input type="checkbox" id="lyrHalo" checked /></div>
+      <div class="layer-row"><div class="layer-left"><span class="swatch" style="background:#ef4444;"></span>congestion_map</div><input type="checkbox" id="lyrHeat" /></div>
+      <div class="layer-row"><div class="layer-left"><span class="swatch" style="background:#cbd5e1;"></span>pin_labels</div><input type="checkbox" id="lyrLbl" checked /></div>
+    </div>
+
+    <div class="dock-hdr"><span>Physical Rules</span></div>
+    <div class="dock-body" style="flex:0 0 auto;border-bottom:1px solid var(--border);">
+      <div class="param-row"><label>Min Pin Spacing <b id="lblSp">8.0 µm</b></label><input type="range" id="rngSp" min="5" max="16" step="0.5" value="8" /></div>
+      <div class="param-row"><label>Corner Keep-Out <b id="lblKo">16.0 µm</b></label><input type="range" id="rngKo" min="8" max="32" step="1" value="16" /></div>
+      <div class="param-row"><label>HPWL Weight <b id="lblWl">1.0</b></label><input type="range" id="rngWl" min="0.5" max="2.5" step="0.1" value="1.0" /></div>
+      <div class="param-row"><label>Bus Cohesion Wt <b id="lblBus">0.8</b></label><input type="range" id="rngBus" min="0" max="2.0" step="0.1" value="0.8" /></div>
+      <div class="param-row"><label>SA Iterations <b id="lblIt">5000</b></label><input type="range" id="rngIt" min="1000" max="12000" step="500" value="5000" /></div>
+    </div>
+
+    <div class="dock-hdr"><span>Block Side Constraints</span></div>
+    <div class="dock-body" id="lockList">
+      <div style="color:var(--muted);font-family:var(--mono);font-size:10.5px;">Load a design to set side locks.</div>
+    </div>
+  </div>
+
+  <!-- CENTER: CAD DRAFTING CANVAS -->
+  <div class="viewport" id="viewport">
+    <canvas id="cadCanvas"></canvas>
+    <div class="empty-state" id="emptyState">
+      <div class="empty-box" id="dropBox">
+        <h2>No Design Open</h2>
+        <p>Load a Verilog RTL file (<code>.v</code> / <code>.sv</code>) or Yosys netlist (<code>.json</code>)<br/>from your <code>inputs/</code> folder to start physical I/O pin assignment.</p>
+        <button class="tbtn primary" id="btnEmptyOpen" style="height:32px;padding:0 16px;">📂 Browse Design File…</button>
+      </div>
+    </div>
+    <div class="compare-bar" id="compareBar">
+      <span style="color:#f87171;">BASELINE</span>
+      <input type="range" id="rngSplit" min="5" max="95" value="50" style="width:180px;" />
+      <span style="color:#4ade80;">OPTIMIZED</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: INSPECTOR & METRICS -->
+  <div class="dock right">
+    <div class="dock-hdr"><span>Timing / Wire / DRC Summary</span></div>
+    <div class="dock-body">
+      <div class="metric-grid">
+        <div class="mcell"><div class="k">Total HPWL</div><div class="v" id="mHpwl">—</div><div class="d ok" id="dHpwl"></div></div>
+        <div class="mcell"><div class="k">Worst RC Dly</div><div class="v" id="mDly">—</div><div class="d ok" id="dDly"></div></div>
+        <div class="mcell"><div class="k">Net Crossings</div><div class="v" id="mX">—</div><div class="d ok" id="dX"></div></div>
+        <div class="mcell"><div class="k">DRC Violations</div><div class="v" id="mV">—</div><div class="d ok" id="dV"></div></div>
+      </div>
+      <div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-bottom:3px;text-transform:uppercase;">SA Cost Convergence</div>
+      <canvas id="convCanvas" width="275" height="95"></canvas>
+      <div style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-bottom:3px;text-transform:uppercase;">Pin Table (<span id="pinCnt">0</span>)</div>
+      <input class="pin-filter" id="pinFilter" placeholder="Filter pin / layer / side…" />
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Pin</th><th>Lyr</th><th>Side</th><th>X (µm)</th><th>Y (µm)</th></tr></thead>
+          <tbody id="pinTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM: OPENROAD-STYLE CONSOLE -->
+<div class="console-dock">
+  <div class="dock-hdr"><span>TCL / Log Console</span><button class="tbtn" id="btnClearLog" style="height:18px;font-size:10px;padding:0 6px;">Clear</button></div>
+  <div class="console-log" id="consoleLog"></div>
+</div>
+
+<!-- STATUS BAR -->
+<div class="statusbar">
+  <span id="sbCursor">X: 0.00 µm  |  Y: 0.00 µm</span>
+  <span id="sbInfo">DIE: —  |  SLOTS: —  |  ZOOM: 100%</span>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// =============================================================================
+// PinOpt EDA — Realistic CAD Drafting & Simulated Annealing Engine
+// Upload-only workflow (.v / .sv / Yosys .json) — Zero hardcoded presets
+// =============================================================================
+const S = {
+  design: null, fp: null, baseAssign: {}, curAssign: {},
+  baseM: null, curM: null, history: [], locks: {},
+  mode: "opt", running: false, animId: null,
+  zoom: 1, panX: 0, panY: 0, dragging: false, lastMx: 0, lastMy: 0,
+  hoverPin: null, cursorUm: [0, 0]
+};
+
+const BLOCK_PALETTE = [
+  "#3b82f6","#10b981","#f59e0b","#a855f7","#06b6d4","#f43f5e","#84cc16","#fb923c"
+];
+
+function log(msg, cls = "") {
+  const el = document.getElementById("consoleLog");
+  const ts = new Date().toTimeString().slice(0, 8);
+  const div = document.createElement("div");
+  if (cls) div.className = cls;
+  div.textContent = `[${ts}] ${msg}`;
+  el.appendChild(div);
+  el.scrollTop = el.scrollHeight;
+}
+log("[INFO ORD-0001] PinOpt EDA workbench initialized (DBU=1000, TECH=generic45nm).", "log-info");
+log("[INFO IO-0002] Waiting for design input (.v / .sv / Yosys .json). Check inputs/ folder.");
+
+// ---------------- PARSERS (Verilog RTL + Yosys JSON) ----------------
+function parseVerilog(code) {
+  const clean = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*/g, "");
+  const mods = [...clean.matchAll(/\bmodule\s+(\w+)\s*\(([\s\S]*?)\)\s*;([\s\S]*?)\bendmodule\b/g)];
+  if (!mods.length) throw new Error("No Verilog module found.");
+  const top = mods[mods.length - 1];
+  const topName = top[1], hdr = top[2], body = top[3];
+  const portRe = /\b(input|output|inout)\s+(?:wire\s+|reg\s+|logic\s+)?(\[\s*\d+\s*:\s*\d+\s*\])?\s*(\w+)/g;
+  const pins = [], busMap = {};
+  for (const m of hdr.matchAll(portRe)) {
+    const dir = m[1], rng = m[2], bus = m[3];
+    let bits = [null];
+    if (rng) {
+      const rm = rng.match(/\[\s*(\d+)\s*:\s*(\d+)\s*\]/);
+      if (rm) {
+        const hi = +rm[1], lo = +rm[2], step = hi >= lo ? -1 : 1;
+        bits = [];
+        for (let b = hi; step < 0 ? b >= lo : b <= lo; b += step) bits.push(b);
+      }
+    }
+    const low = bus.toLowerCase();
+    const w = (low === "clk" || low === "clock") ? 3.0 : (low.includes("rst") ? 2.5 : (dir === "output" ? 1.15 : 1.0));
+    for (const b of bits) {
+      const name = b !== null ? `${bus}[${b}]` : bus;
+      const p = { name, bus, bit: b, dir, group: "core", blocks: [], weight: w };
+      pins.push(p); (busMap[bus] = busMap[bus] || []).push(p);
+    }
+  }
+  if (!pins.length) throw new Error("No ANSI port declarations found.");
+  const blocks = [];
+  for (const m of body.matchAll(/\b(\w+)\s+(u_\w+)\s*\(([\s\S]*?)\)\s*;/g)) {
+    const inst = m[2], conns = m[3];
+    if (!blocks.includes(inst)) blocks.push(inst);
+    for (const cm of conns.matchAll(/\.\w+\s*\(([^)]*)\)/g)) {
+      for (const id of cm[1].matchAll(/\b[a-zA-Z_]\w*\b/g)) {
+        if (busMap[id[0]]) for (const p of busMap[id[0]]) if (!p.blocks.includes(inst)) p.blocks.push(inst);
+      }
+    }
+  }
+  if (!blocks.length) {
+    blocks.push("u_ctrl", "u_dp_a", "u_dp_b", "u_out");
+    for (const p of pins) {
+      const l = p.bus.toLowerCase();
+      const g = /clk|rst|en|op|mode|sel|ctrl/.test(l) ? "u_ctrl"
+              : /op_a|addr|key|in_a/.test(l) ? "u_dp_a"
+              : /op_b|wdata|data_in|in_b/.test(l) ? "u_dp_b" : "u_out";
+      p.blocks = [g]; p.group = g;
+    }
+  } else {
+    for (const p of pins) {
+      const l = p.bus.toLowerCase();
+      if (["clk","rst_n","rst","scan_en"].includes(l)) p.group = blocks[0];
+      else if (p.blocks.length) p.group = p.blocks[0];
+      else { p.group = blocks[0]; p.blocks = [blocks[0]]; }
+    }
+  }
+  return { name: topName, pins, blocks, colorMap: Object.fromEntries(blocks.map((b,i)=>[b,BLOCK_PALETTE[i%BLOCK_PALETTE.length]])) };
+}
+
+function parseYosysJson(text) {
+  const data = JSON.parse(text);
+  const mods = data.modules || {};
+  const names = Object.keys(mods);
+  if (!names.length) throw new Error("No modules in Yosys JSON.");
+  const topName = names.find(n => mods[n].attributes?.top == 1 || mods[n].attributes?.top === "00000000000000000000000000000001") || names[names.length-1];
+  const mod = mods[topName];
+  const netCells = {};
+  for (const [cn, ci] of Object.entries(mod.cells || {})) {
+    for (const arr of Object.values(ci.connections || {})) {
+      for (const nid of arr) if (typeof nid === "number") (netCells[nid] = netCells[nid] || []).push(cn);
+    }
+  }
+  const pins = [], blockSet = new Set();
+  for (const [bus, info] of Object.entries(mod.ports || {})) {
+    const bits = info.bits || [];
+    bits.forEach((nid, i) => {
+      const conn = [...new Set(netCells[nid] || [])].slice(0, 3);
+      if (!conn.length) conn.push("u_core");
+      conn.forEach(c => blockSet.add(c));
+      pins.push({ name: bits.length > 1 ? `${bus}[${i}]` : bus, bus, bit: bits.length>1?i:null, dir: info.direction, group: conn[0], blocks: conn, weight: bus==="clk"?3:1 });
+    });
+  }
+  const blocks = [...blockSet].sort().slice(0, 12);
+  return { name: topName, pins, blocks, colorMap: Object.fromEntries(blocks.map((b,i)=>[b,BLOCK_PALETTE[i%BLOCK_PALETTE.length]])) };
+}
+
+// ---------------- FLOORPLAN & MACRO PIN ANCHORS ----------------
+function buildFloorplan(design) {
+  const sp = +document.getElementById("rngSp").value;
+  const ko = +document.getElementById("rngKo").value;
+  const nSlots = Math.max(Math.ceil(design.pins.length * 1.48), 40);
+  const die = Math.max(140, Math.ceil((nSlots / 4) * sp + 2 * ko));
+  const coreM = 16;
+  const cx0 = coreM + 10, cy0 = coreM + 10;
+  const cw = die - 2 * (coreM + 10), ch = die - 2 * (coreM + 10);
+
+  const cols = Math.max(1, Math.ceil(Math.sqrt(design.blocks.length)));
+  const rows = Math.max(1, Math.ceil(design.blocks.length / cols));
+  const blocks = {};
+  design.blocks.forEach((b, i) => {
+    const r = Math.floor(i / cols), c = i % cols;
+    blocks[b] = {
+      name: b,
+      x: cx0 + ((c + 0.5) / cols) * cw,
+      y: cy0 + ((r + 0.5) / rows) * ch,
+      w: (cw / cols) * 0.68,
+      h: (ch / rows) * 0.66
+    };
+  });
+
+  const slots = [];
+  let id = 0;
+  const lin = (a, b) => {
+    const n = Math.max(1, Math.floor((b - a) / sp) + 1);
+    return n === 1 ? [(a+b)/2] : Array.from({length:n}, (_,i)=> a + i*(b-a)/(n-1));
+  };
+  for (const x of lin(ko, die-ko)) slots.push({ id: id++, side: "S", x, y: 0, layer: "metal2" });
+  for (const y of lin(ko, die-ko)) slots.push({ id: id++, side: "E", x: die, y, layer: "metal3" });
+  for (const x of lin(ko, die-ko).reverse()) slots.push({ id: id++, side: "N", x, y: die, layer: "metal2" });
+  for (const y of lin(ko, die-ko).reverse()) slots.push({ id: id++, side: "W", x: 0, y, layer: "metal3" });
+
+  return { dieW: die, dieH: die, coreM, ko, sp, blocks, slots };
+}
+
+function blockAnchor(fp, pin, slot) {
+  // Attach net to the closest point on the primary macro perimeter (realistic pin ring!)
+  const blk = fp.blocks[pin.group] || Object.values(fp.blocks)[0];
+  if (!blk) return [fp.dieW/2, fp.dieH/2];
+  const x0 = blk.x - blk.w/2, x1 = blk.x + blk.w/2;
+  const y0 = blk.y - blk.h/2, y1 = blk.y + blk.h/2;
+  const ax = Math.max(x0, Math.min(x1, slot.x));
+  const ay = Math.max(y0, Math.min(y1, slot.y));
+  return [ax, ay];
+}
+
+function seqAssign(design, fp) {
+  const step = Math.max(1, Math.floor(fp.slots.length / design.pins.length));
+  const used = new Set(), out = {};
+  design.pins.forEach((p, i) => {
+    let idx = (i * step) % fp.slots.length;
+    while (used.has(idx)) idx = (idx + 1) % fp.slots.length;
+    used.add(idx); out[p.name] = fp.slots[idx];
+  });
+  return out;
+}
+
+function greedyAssign(design, fp) {
+  const list = [...design.pins].sort((a,b) =>
+    ((S.locks[a.group]?0:1)-(S.locks[b.group]?0:1)) || (b.weight-a.weight) || a.group.localeCompare(b.group) || a.bus.localeCompare(b.bus));
+  const used = new Set(), out = {};
+  for (const p of list) {
+    const blk = fp.blocks[p.group] || { x: fp.dieW/2, y: fp.dieH/2 };
+    let cands = fp.slots.filter(s => !used.has(s.id));
+    const lk = S.locks[p.group];
+    if (lk) { const pref = cands.filter(s => s.side === lk); if (pref.length) cands = pref; }
+    let best = cands[0], bd = 1e9;
+    for (const s of cands) {
+      const d = Math.abs(s.x - blk.x) + Math.abs(s.y - blk.y);
+      if (d < bd) { bd = d; best = s; }
+    }
+    used.add(best.id); out[p.name] = best;
+  }
+  return out;
+}
+
+// ---------------- METRICS ----------------
+function inter(ax,ay,bx,by,cx,cy,dx,dy){
+  const ccw=(p1x,p1y,p2x,p2y,p3x,p3y)=>(p3y-p1y)*(p2x-p1x)>(p2y-p1y)*(p3x-p1x);
+  if((ax===cx&&ay===cy)||(ax===dx&&ay===dy)||(bx===cx&&by===cy)||(bx===dx&&by===dy)) return false;
+  return ccw(ax,ay,cx,cy,dx,dy)!==ccw(bx,by,cx,cy,dx,dy) && ccw(ax,ay,bx,by,cx,cy)!==ccw(ax,ay,bx,by,dx,dy);
+}
+
+function evalAssign(design, fp, assign) {
+  let hpwl = 0, wDly = 0, viol = 0;
+  const used = new Set(), segs = [];
+  for (const p of design.pins) {
+    const s = assign[p.name];
+    if (used.has(s.id)) viol++; used.add(s.id);
+    if (S.locks[p.group] && s.side !== S.locks[p.group]) viol++;
+    const [ax, ay] = blockAnchor(fp, p, s);
+    const wl = Math.abs(s.x - ax) + Math.abs(s.y - ay);
+    hpwl += wl;
+    const rw = 0.08 * wl, cw = 0.18 * wl;
+    const dly = (250*(cw+12) + 0.5*rw*cw + rw*12) / 1000;
+    if (dly > wDly) wDly = dly;
+    segs.push([s.x, s.y, ax, ay]);
+  }
+  let xings = 0;
+  for (let i=0;i<segs.length;i++) for (let j=i+1;j<segs.length;j++)
+    if (inter(segs[i][0],segs[i][1],segs[i][2],segs[i][3], segs[j][0],segs[j][1],segs[j][2],segs[j][3])) xings++;
+  return { hpwl, wDly, xings, viol };
+}
+
+function saCost(design, fp, assign, busGroups, wWl, wBus) {
+  let wl = 0, maxWl = 0, pen = 0;
+  const edge = { N:0, S:0, E:0, W:0 };
+  for (const p of design.pins) {
+    const s = assign[p.name]; edge[s.side]++;
+    if (S.locks[p.group] && s.side !== S.locks[p.group]) pen += 5000;
+    const [ax, ay] = blockAnchor(fp, p, s);
+    const d = Math.abs(s.x - ax) + Math.abs(s.y - ay);
+    wl += d * p.weight; if (d > maxWl) maxWl = d;
+  }
+  let busC = 0;
+  for (const pns of Object.values(busGroups)) {
+    if (pns.length < 2) continue;
+    let mnX=1e9,mxX=-1e9,mnY=1e9,mxY=-1e9; const ss = new Set();
+    for (const pn of pns) { const s=assign[pn]; if(s.x<mnX)mnX=s.x;if(s.x>mxX)mxX=s.x;if(s.y<mnY)mnY=s.y;if(s.y>mxY)mxY=s.y; ss.add(s.side); }
+    busC += (mxX-mnX)+(mxY-mnY)+(ss.size-1)*40;
+  }
+  const avg = design.pins.length/4;
+  const bal = ((edge.N-avg)**2+(edge.S-avg)**2+(edge.E-avg)**2+(edge.W-avg)**2)/4;
+  return wWl*wl + 2.5*maxWl + wBus*busC + 18*bal + pen;
+}
+
+// ---------------- AUTHENTIC CAD RENDERER ----------------
+const canvas = document.getElementById("cadCanvas");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+  const vp = document.getElementById("viewport");
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.max(300, Math.floor(vp.clientWidth * dpr));
+  canvas.height = Math.max(200, Math.floor(vp.clientHeight * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  render();
+}
+window.addEventListener("resize", resizeCanvas);
+
+function getTransform() {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  const ruler = 24;
+  const pad = 42;
+  const fp = S.fp;
+  const baseScale = Math.min((W - ruler - 2*pad) / fp.dieW, (H - ruler - 2*pad) / fp.dieH);
+  const scale = baseScale * S.zoom;
+  const offX = ruler + (W - ruler - fp.dieW*scale)/2 + S.panX;
+  const offY = ruler + (H - ruler - fp.dieH*scale)/2 + S.panY;
+  return {
+    W, H, ruler, scale, offX, offY,
+    sx: x => offX + x*scale,
+    sy: y => offY + (fp.dieH - y)*scale,
+    ux: px => (px - offX)/scale,
+    uy: py => fp.dieH - (py - offY)/scale
+  };
+}
+
+function drawRulers(t) {
+  const { W, H, ruler, sx, sy, ux, uy } = t;
+  const fp = S.fp;
+  ctx.fillStyle = "#161a21";
+  ctx.fillRect(0, 0, W, ruler);
+  ctx.fillRect(0, 0, ruler, H);
+  ctx.strokeStyle = "#2c3340"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, ruler); ctx.lineTo(W, ruler); ctx.moveTo(ruler, 0); ctx.lineTo(ruler, H); ctx.stroke();
+
+  const step = fp.dieW > 300 ? 50 : 20;
+  ctx.fillStyle = "#7f8a9c"; ctx.font = "10px Consolas, monospace"; ctx.textAlign = "center";
+  for (let x = 0; x <= fp.dieW; x += step) {
+    const px = sx(x);
+    if (px < ruler || px > W) continue;
+    ctx.strokeStyle = "#4b5563"; ctx.beginPath(); ctx.moveTo(px, ruler-7); ctx.lineTo(px, ruler); ctx.stroke();
+    ctx.fillText(String(x), px, 12);
+  }
+  ctx.textAlign = "right";
+  for (let y = 0; y <= fp.dieH; y += step) {
+    const py = sy(y);
+    if (py < ruler || py > H) continue;
+    ctx.strokeStyle = "#4b5563"; ctx.beginPath(); ctx.moveTo(ruler-7, py); ctx.lineTo(ruler, py); ctx.stroke();
+    ctx.save(); ctx.translate(12, py+3); ctx.rotate(-Math.PI/2); ctx.textAlign="center"; ctx.fillText(String(y), 0, 0); ctx.restore();
+  }
+}
+
+function drawScene(assign, clipL, clipR) {
+  const t = getTransform();
+  const { sx, sy, scale, H } = t;
+  const { design, fp } = S;
+  const lyr = id => document.getElementById(id).checked;
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(clipL, 0, clipR - clipL, H); ctx.clip();
+
+  // Die substrate
+  ctx.fillStyle = "#0e1218";
+  ctx.fillRect(sx(0), sy(fp.dieH), fp.dieW*scale, fp.dieH*scale);
+
+  // Standard-cell row striping & PDN grid
+  if (lyr("lyrGrid")) {
+    const cm = fp.coreM;
+    const rowStep = 4.0;
+    ctx.fillStyle = "rgba(148,163,184,0.032)";
+    for (let y = cm; y < fp.dieH - cm; y += rowStep*2) {
+      ctx.fillRect(sx(cm), sy(y+rowStep), (fp.dieW - 2*cm)*scale, rowStep*scale);
+    }
+    ctx.strokeStyle = "rgba(56,189,248,0.055)"; ctx.lineWidth = 0.8;
+    for (let x = cm; x <= fp.dieW - cm; x += 25) {
+      ctx.beginPath(); ctx.moveTo(sx(x), sy(cm)); ctx.lineTo(sx(x), sy(fp.dieH - cm)); ctx.stroke();
+    }
+    for (let y = cm; y <= fp.dieH - cm; y += 25) {
+      ctx.beginPath(); ctx.moveTo(sx(cm), sy(y)); ctx.lineTo(sx(fp.dieW - cm), sy(y)); ctx.stroke();
+    }
+  }
+
+  // Corner keepout hazard zones
+  if (lyr("lyrHalo")) {
+    const ko = fp.ko;
+    ctx.fillStyle = "rgba(245,158,11,0.10)";
+    ctx.strokeStyle = "rgba(245,158,11,0.45)";
+    ctx.lineWidth = 0.8;
+    const corners = [[0,0],[fp.dieW-ko,0],[0,fp.dieH-ko],[fp.dieW-ko,fp.dieH-ko]];
+    for (const [cx, cy] of corners) {
+      ctx.fillRect(sx(cx), sy(cy+ko), ko*scale, ko*scale);
+      ctx.strokeRect(sx(cx), sy(cy+ko), ko*scale, ko*scale);
+    }
+  }
+
+  // Optional Congestion Heatmap
+  if (lyr("lyrHeat")) {
+    const bins = 20, bw = fp.dieW/bins, bh = fp.dieH/bins;
+    const dens = Array.from({length:bins}, ()=>new Float32Array(bins));
+    for (const p of design.pins) {
+      const s = assign[p.name]; const [ax, ay] = blockAnchor(fp, p, s);
+      // L-shaped density accumulation
+      for (let i=0;i<=10;i++) {
+        const x = s.x + (ax - s.x)*(i/10);
+        const y = s.y;
+        const bx=Math.min(bins-1,Math.max(0,Math.floor(x/bw))), by=Math.min(bins-1,Math.max(0,Math.floor(y/bh)));
+        dens[bx][by]++;
+      }
+      for (let i=0;i<=10;i++) {
+        const x = ax, y = s.y + (ay - s.y)*(i/10);
+        const bx=Math.min(bins-1,Math.max(0,Math.floor(x/bw))), by=Math.min(bins-1,Math.max(0,Math.floor(y/bh)));
+        dens[bx][by]++;
+      }
+    }
+    let maxD = 1; for (let i=0;i<bins;i++) for (let j=0;j<bins;j++) if (dens[i][j]>maxD) maxD=dens[i][j];
+    for (let i=0;i<bins;i++) for (let j=0;j<bins;j++) {
+      const v = dens[i][j]/maxD; if (v < 0.1) continue;
+      ctx.fillStyle = v>0.65 ? `rgba(239,68,68,${0.18+v*0.28})` : v>0.35 ? `rgba(245,158,11,${0.12+v*0.22})` : `rgba(34,197,94,${0.08+v*0.14})`;
+      ctx.fillRect(sx(i*bw), sy((j+1)*bh), bw*scale, bh*scale);
+    }
+  }
+
+  // Die seal ring & Core boundary
+  ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1.8;
+  ctx.strokeRect(sx(0), sy(fp.dieH), fp.dieW*scale, fp.dieH*scale);
+  ctx.setLineDash([4,3]); ctx.strokeStyle = "#475569"; ctx.lineWidth = 1;
+  ctx.strokeRect(sx(fp.coreM), sy(fp.dieH-fp.coreM), (fp.dieW-2*fp.coreM)*scale, (fp.dieH-2*fp.coreM)*scale);
+  ctx.setLineDash([]);
+
+  // Macro blocks (realistic EDA placement macros with halo & internal rows)
+  for (const [bname, blk] of Object.entries(fp.blocks)) {
+    const col = design.colorMap[bname] || "#38bdf8";
+    const x = sx(blk.x - blk.w/2), y = sy(blk.y + blk.h/2), w = blk.w*scale, h = blk.h*scale;
+    if (lyr("lyrHalo")) {
+      const hp = 2.5*scale;
+      ctx.setLineDash([2,2]); ctx.strokeStyle = "rgba(245,158,11,0.45)"; ctx.lineWidth = 0.8;
+      ctx.strokeRect(x-hp, y-hp, w+2*hp, h+2*hp); ctx.setLineDash([]);
+    }
+    ctx.fillStyle = col + "1c"; ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.strokeRect(x, y, w, h);
+    // Corner chamfer/orientation tick (EDA pin-1 marker)
+    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+7,y); ctx.lineTo(x,y+7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "700 10.5px Consolas, monospace"; ctx.textAlign = "center";
+    ctx.fillText(bname, sx(blk.x), sy(blk.y)+3);
+  }
+
+  // Orthogonal Manhattan Nets + Via markers
+  if (lyr("lyrNets")) {
+    for (const p of design.pins) {
+      const s = assign[p.name];
+      if ((s.layer === "metal2" && !lyr("lyrM2")) || (s.layer === "metal3" && !lyr("lyrM3"))) continue;
+      const [ax, ay] = blockAnchor(fp, p, s);
+      const isHov = S.hoverPin === p.name;
+      ctx.strokeStyle = isHov ? "#ffffff" : (s.layer === "metal2" ? "rgba(56,189,248,0.42)" : "rgba(232,121,249,0.42)");
+      ctx.lineWidth = isHov ? 2.0 : 0.9;
+      ctx.beginPath();
+      ctx.moveTo(sx(s.x), sy(s.y));
+      if (s.side === "N" || s.side === "S") {
+        // Vertical stub out, then horizontal jog, then vertical to anchor
+        const midY = sy((s.y + ay) / 2);
+        ctx.lineTo(sx(s.x), midY);
+        ctx.lineTo(sx(ax), midY);
+        ctx.lineTo(sx(ax), sy(ay));
+        ctx.stroke();
+        // Via square
+        ctx.fillStyle = "#facc15"; ctx.fillRect(sx(ax)-1.6, midY-1.6, 3.2, 3.2);
+      } else {
+        const midX = sx((s.x + ax) / 2);
+        ctx.lineTo(midX, sy(s.y));
+        ctx.lineTo(midX, sy(ay));
+        ctx.lineTo(sx(ax), sy(ay));
+        ctx.stroke();
+        ctx.fillStyle = "#facc15"; ctx.fillRect(midX-1.6, sy(ay)-1.6, 3.2, 3.2);
+      }
+      // Macro pin attachment dot
+      ctx.fillStyle = design.colorMap[p.group] || "#cbd5e1";
+      ctx.fillRect(sx(ax)-1.5, sy(ay)-1.5, 3, 3);
+    }
+  }
+
+  // Real Rectangular Metal I/O Pin Pads (seated flush on die boundary!)
+  for (const p of design.pins) {
+    const s = assign[p.name];
+    if ((s.layer === "metal2" && !lyr("lyrM2")) || (s.layer === "metal3" && !lyr("lyrM3"))) continue;
+    const isHov = S.hoverPin === p.name;
+    const col = isHov ? "#ffffff" : (s.layer === "metal2" ? "#38bdf8" : "#e879f9");
+    const pw = Math.max(2.6, 1.4*scale), pl = Math.max(7.5, 4.6*scale);
+    ctx.fillStyle = col;
+    ctx.strokeStyle = "#0a0c10"; ctx.lineWidth = 0.7;
+    if (s.side === "S") { ctx.fillRect(sx(s.x)-pw/2, sy(0)-pl, pw, pl); ctx.strokeRect(sx(s.x)-pw/2, sy(0)-pl, pw, pl); }
+    else if (s.side === "N") { ctx.fillRect(sx(s.x)-pw/2, sy(fp.dieH), pw, pl); ctx.strokeRect(sx(s.x)-pw/2, sy(fp.dieH), pw, pl); }
+    else if (s.side === "W") { ctx.fillRect(sx(0), sy(s.y)-pw/2, pl, pw); ctx.strokeRect(sx(0), sy(s.y)-pw/2, pl, pw); }
+    else { ctx.fillRect(sx(fp.dieW)-pl, sy(s.y)-pw/2, pl, pw); ctx.strokeRect(sx(fp.dieW)-pl, sy(s.y)-pw/2, pl, pw); }
+
+    if (lyr("lyrLbl") && (S.zoom >= 1.15 || design.pins.length <= 50 || isHov)) {
+      ctx.fillStyle = isHov ? "#ffffff" : "#9aa7ba";
+      ctx.font = "9px Consolas, monospace";
+      if (s.side === "S") { ctx.save(); ctx.translate(sx(s.x)+2, sy(0)+4); ctx.rotate(Math.PI/2); ctx.textAlign="left"; ctx.fillText(p.name,0,0); ctx.restore(); }
+      else if (s.side === "N") { ctx.save(); ctx.translate(sx(s.x)+2, sy(fp.dieH)-4); ctx.rotate(-Math.PI/2); ctx.textAlign="left"; ctx.fillText(p.name,0,0); ctx.restore(); }
+      else if (s.side === "W") { ctx.textAlign="right"; ctx.fillText(p.name, sx(0)-4, sy(s.y)+3); }
+      else { ctx.textAlign="left"; ctx.fillText(p.name, sx(fp.dieW)+4, sy(s.y)+3); }
+    }
+  }
+
+  ctx.restore();
+}
+
+function render() {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#0a0c10"; ctx.fillRect(0, 0, W, H);
+  if (!S.design || !S.fp) return;
+  if (S.mode === "cmp") {
+    const splitX = (+document.getElementById("rngSplit").value / 100) * W;
+    drawScene(S.baseAssign, 0, splitX);
+    drawScene(S.curAssign, splitX, W);
+    ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+  } else {
+    drawScene(S.mode === "base" ? S.baseAssign : S.curAssign, 0, W);
+  }
+  drawRulers(getTransform());
+  drawConv();
+  updateInspector();
+}
+
+function drawConv() {
+  const c = document.getElementById("convCanvas"), g = c.getContext("2d");
+  g.clearRect(0,0,c.width,c.height);
+  if (!S.history.length) return;
+  const maxIt = Math.max(1, S.history[S.history.length-1][0]);
+  const vs = S.history.map(h=>h[1]), mn = Math.min(...vs), mx = Math.max(...vs), sp = (mx-mn)||1;
+  g.strokeStyle = "#38bdf8"; g.lineWidth = 1.6; g.beginPath();
+  S.history.forEach(([it,v],i)=>{
+    const x = 6 + (it/maxIt)*(c.width-12), y = c.height - 8 - ((v-mn)/sp)*(c.height-16);
+    if (i===0) g.moveTo(x,y); else g.lineTo(x,y);
+  });
+  g.stroke();
+  g.fillStyle="#7f8a9c"; g.font="9px Consolas,monospace";
+  g.fillText(mx.toFixed(0), 8, 10); g.fillText(mn.toFixed(0), 8, c.height-3);
+}
+
+function updateInspector() {
+  const m = S.mode === "base" ? S.baseM : S.curM;
+  const b = S.baseM;
+  if (!m) return;
+  document.getElementById("mHpwl").textContent = `${m.hpwl.toFixed(0)}µm`;
+  document.getElementById("mDly").textContent = `${m.wDly.toFixed(2)}ps`;
+  document.getElementById("mX").textContent = m.xings;
+  document.getElementById("mV").textContent = m.viol;
+  const pct = (bv, cv) => bv ? `${((bv-cv)/bv*100 >= 0 ? "-" : "+")}${Math.abs((bv-cv)/bv*100).toFixed(1)}%` : "0%";
+  document.getElementById("dHpwl").textContent = S.mode==="base" ? "baseline" : `${pct(b.hpwl,m.hpwl)} vs base`;
+  document.getElementById("dDly").textContent  = S.mode==="base" ? "baseline" : `${pct(b.wDly,m.wDly)} vs base`;
+  document.getElementById("dX").textContent    = S.mode==="base" ? "baseline" : `${pct(b.xings,m.xings)} vs base`;
+  const dv = document.getElementById("dV");
+  dv.textContent = m.viol === 0 ? "DRC CLEAN" : `${m.viol} VIOL`;
+  dv.className = "d " + (m.viol === 0 ? "ok" : "err");
+
+  document.getElementById("sbInfo").textContent =
+    `DIE: ${S.fp.dieW}×${S.fp.dieH} µm  |  PINS: ${S.design.pins.length}/${S.fp.slots.length}  |  ZOOM: ${Math.round(S.zoom*100)}%`;
+
+  const q = document.getElementById("pinFilter").value.trim().toLowerCase();
+  const assign = S.mode === "base" ? S.baseAssign : S.curAssign;
+  const rows = S.design.pins.filter(p => {
+    const s = assign[p.name];
+    return !q || `${p.name} ${s.layer} ${s.side} ${p.group}`.toLowerCase().includes(q);
+  });
+  document.getElementById("pinCnt").textContent = rows.length;
+  document.getElementById("pinTbody").innerHTML = rows.map(p => {
+    const s = assign[p.name];
+    return `<tr><td>${p.name}</td><td style="color:${s.layer==='metal2'?'#38bdf8':'#e879f9'}">${s.layer}</td><td>${s.side}</td><td>${s.x.toFixed(1)}</td><td>${s.y.toFixed(1)}</td></tr>`;
+  }).join("");
+}
+
+// ---------------- OPTIMIZATION ----------------
+function runSA() {
+  if (!S.design || S.running) return;
+  S.running = true;
+  const total = +document.getElementById("rngIt").value;
+  const wWl = +document.getElementById("rngWl").value;
+  const wBus = +document.getElementById("rngBus").value;
+  const bg = {}; S.design.pins.forEach(p => (bg[p.bus] = bg[p.bus] || []).push(p.name));
+
+  let curr = greedyAssign(S.design, S.fp);
+  let cc = saCost(S.design, S.fp, curr, bg, wWl, wBus);
+  let best = { ...curr }, bc = cc;
+  S.history = [[0, bc]];
+  const pns = S.design.pins.map(p => p.name);
+  const occ = new Set(Object.values(curr).map(s => s.id));
+  const free = S.fp.slots.filter(s => !occ.has(s.id));
+
+  let it = 0, temp = 180.0;
+  const alpha = Math.pow(0.5 / 180.0, 1 / total);
+  const batch = Math.max(50, Math.floor(total / 35));
+  log(`[INFO OPT-0010] Starting Simulated Annealing (${total} iterations, w_hpwl=${wWl}, w_bus=${wBus})...`, "log-info");
+
+  function step() {
+    for (let k = 0; k < batch && it < total; k++, it++) {
+      if (Math.random() < 0.55 && free.length) {
+        const pn = pns[Math.floor(Math.random()*pns.length)];
+        const os = curr[pn], fi = Math.floor(Math.random()*free.length), ns = free[fi];
+        curr[pn] = ns;
+        const nc = saCost(S.design, S.fp, curr, bg, wWl, wBus), d = nc - cc;
+        if (d <= 0 || Math.random() < Math.exp(-d/Math.max(temp,1e-6))) {
+          cc = nc; free[fi] = os; if (cc < bc) { bc = cc; best = { ...curr }; }
+        } else curr[pn] = os;
+      } else {
+        const i1 = Math.floor(Math.random()*pns.length), i2 = (i1 + 1 + Math.floor(Math.random()*(pns.length-1))) % pns.length;
+        const p1 = pns[i1], p2 = pns[i2], s1 = curr[p1], s2 = curr[p2];
+        curr[p1] = s2; curr[p2] = s1;
+        const nc = saCost(S.design, S.fp, curr, bg, wWl, wBus), d = nc - cc;
+        if (d <= 0 || Math.random() < Math.exp(-d/Math.max(temp,1e-6))) {
+          cc = nc; if (cc < bc) { bc = cc; best = { ...curr }; }
+        } else { curr[p1] = s1; curr[p2] = s2; }
+      }
+      temp *= alpha;
+    }
+    S.curAssign = { ...best };
+    S.curM = evalAssign(S.design, S.fp, S.curAssign);
+    S.history.push([it, bc]);
+    render();
+    if (it < total) S.animId = requestAnimationFrame(step);
+    else {
+      S.running = false;
+      const saved = S.baseM.hpwl ? ((S.baseM.hpwl - S.curM.hpwl)/S.baseM.hpwl*100).toFixed(1) : "0.0";
+      log(`[INFO OPT-0042] Converged @ iter ${total}. HPWL: ${S.baseM.hpwl.toFixed(1)} -> ${S.curM.hpwl.toFixed(1)} um (${saved}% reduction).`, "log-ok");
+      log(`[INFO DRC-0000] Check complete: ${S.curM.viol} constraint violations.`, S.curM.viol===0?"log-ok":"log-err");
+    }
+  }
+  S.animId = requestAnimationFrame(step);
+}
+
+// ---------------- LOAD FILE ----------------
+function loadFile(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const isJson = file.name.toLowerCase().endsWith(".json");
+      const design = isJson ? parseYosysJson(r.result) : parseVerilog(r.result);
+      S.design = design; S.locks = {};
+      S.fp = buildFloorplan(design);
+      S.baseAssign = seqAssign(design, S.fp);
+      S.baseM = evalAssign(design, S.fp, S.baseAssign);
+      S.curAssign = { ...S.baseAssign }; S.curM = { ...S.baseM };
+      S.history = []; S.zoom = 1; S.panX = 0; S.panY = 0;
+      document.getElementById("emptyState").style.display = "none";
+      document.getElementById("hdrDesign").textContent = `${design.name} (${file.name})`;
+      ["btnRun","btnBase","btnResetView","dlTcl","dlDef","dlCsv","btnPrint"].forEach(id => document.getElementById(id).disabled = false);
+      renderLocks();
+      log(`[INFO PAR-0001] Loaded '${design.name}' from ${file.name} (${design.pins.length} I/O pins, ${design.blocks.length} macros).`, "log-info");
+      log(`[INFO FP-0003] Initialized die {0 0 ${S.fp.dieW} ${S.fp.dieH}} um, ${S.fp.slots.length} legal boundary slots (pitch=${S.fp.sp}um, keepout=${S.fp.ko}um).`);
+      resizeCanvas();
+      runSA();
+    } catch (err) {
+      log(`[ERROR PAR-0099] Failed to parse ${file.name}: ${err.message}`, "log-err");
+      alert("Parse error: " + err.message);
+    }
+  };
+  r.readAsText(file);
+}
+
+function renderLocks() {
+  const el = document.getElementById("lockList");
+  el.innerHTML = S.design.blocks.map(b =>
+    `<div class="lock-item"><span>${b}</span><select data-b="${b}"><option value="">auto</option><option value="N">N</option><option value="S">S</option><option value="E">E</option><option value="W">W</option></select></div>`
+  ).join("");
+  el.querySelectorAll("select").forEach(sel => sel.onchange = () => {
+    S.locks[sel.dataset.b] = sel.value || null;
+    log(`[INFO IO-0020] Constraint updated: ${sel.dataset.b} -> side=${sel.value || "auto"}`, "log-warn");
+    runSA();
+  });
+}
+
+// ---------------- EXPORTS ----------------
+function dl(name, txt, type="text/plain") {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt],{type})); a.download = name; a.click();
+  log(`[INFO EXP-0001] Wrote ${name}`, "log-ok");
+}
+document.getElementById("dlTcl").onclick = () => {
+  const { design, fp, curAssign } = S;
+  const lines = [
+    `# OpenROAD I/O Pin Placement TCL — ${design.name}`,
+    `# Die: 0 0 ${fp.dieW} ${fp.dieH} um`,
+    ...design.pins.map(p => { const s=curAssign[p.name]; return `place_pin -pin_name "${p.name}" -layer ${s.layer} -location {${s.x.toFixed(2)} ${s.y.toFixed(2)}} -force_to_die_boundary`; })
+  ];
+  dl(`io_constraints_${design.name}.tcl`, lines.join("\n"));
+};
+document.getElementById("dlDef").onclick = () => {
+  const { design, fp, curAssign } = S, om={N:"S",S:"N",E:"W",W:"E"};
+  const lines = [
+    "VERSION 5.8 ;", 'DIVIDERCHAR "/" ;', 'BUSBITCHARS "[]" ;', `DESIGN ${design.name} ;`,
+    "UNITS DISTANCE MICRONS 1000 ;", `DIEAREA ( 0 0 ) ( ${fp.dieW*1000} ${fp.dieH*1000} ) ;`, "",
+    `PINS ${design.pins.length} ;`,
+    ...design.pins.map(p => { const s=curAssign[p.name]; return `  - ${p.name} + NET ${p.name} + DIRECTION ${p.dir.toUpperCase()} + USE SIGNAL\n    + LAYER ${s.layer} ( -250 -500 ) ( 250 500 )\n    + FIXED ( ${Math.round(s.x*1000)} ${Math.round(s.y*1000)} ) ${om[s.side]} ;`; }),
+    "END PINS", "END DESIGN"
+  ];
+  dl(`pins_${design.name}.def`, lines.join("\n"));
+};
+document.getElementById("dlCsv").onclick = () => {
+  const { design, fp, curAssign } = S;
+  const rows = ["pin,dir,group,layer,side,x_um,y_um"];
+  for (const p of design.pins) { const s=curAssign[p.name]; rows.push(`${p.name},${p.dir},${p.group},${s.layer},${s.side},${s.x.toFixed(2)},${s.y.toFixed(2)}`); }
+  dl(`pins_${design.name}.csv`, rows.join("\n"), "text/csv");
+};
+
+// ---------------- EVENTS ----------------
+const fi = document.getElementById("fileInput");
+document.getElementById("btnOpen").onclick = () => fi.click();
+document.getElementById("btnEmptyOpen").onclick = () => fi.click();
+fi.onchange = () => { if (fi.files[0]) loadFile(fi.files[0]); };
+
+const dbox = document.getElementById("dropBox");
+dbox.ondragover = e => { e.preventDefault(); dbox.classList.add("drag"); };
+dbox.ondragleave = () => dbox.classList.remove("drag");
+dbox.ondrop = e => { e.preventDefault(); dbox.classList.remove("drag"); if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); };
+
+document.getElementById("btnRun").onclick = runSA;
+document.getElementById("btnBase").onclick = () => {
+  if (S.animId) cancelAnimationFrame(S.animId); S.running = false;
+  S.curAssign = { ...S.baseAssign }; S.curM = { ...S.baseM }; S.history = [];
+  log("[INFO IO-0008] Reset to sequential baseline placement.", "log-warn"); render();
+};
+document.getElementById("btnResetView").onclick = () => { S.zoom=1; S.panX=0; S.panY=0; render(); };
+document.getElementById("btnPrint").onclick = () => window.print();
+document.getElementById("btnClearLog").onclick = () => document.getElementById("consoleLog").innerHTML = "";
+document.getElementById("pinFilter").oninput = updateInspector;
+
+["lyrM2","lyrM3","lyrNets","lyrGrid","lyrHalo","lyrHeat","lyrLbl"].forEach(id => document.getElementById(id).onchange = render);
+document.getElementById("rngSplit").oninput = render;
+
+const bindR = (id, lid, fmt, rebuild=false) => {
+  const el = document.getElementById(id);
+  el.oninput = () => {
+    document.getElementById(lid).textContent = fmt(el.value);
+    if (rebuild && S.design) {
+      S.fp = buildFloorplan(S.design);
+      S.baseAssign = seqAssign(S.design, S.fp); S.baseM = evalAssign(S.design, S.fp, S.baseAssign);
+      S.curAssign = { ...S.baseAssign }; S.curM = { ...S.baseM }; render();
+    }
+  };
+};
+bindR("rngSp","lblSp",v=>`${Number(v).toFixed(1)} µm`,true);
+bindR("rngKo","lblKo",v=>`${Number(v).toFixed(1)} µm`,true);
+bindR("rngWl","lblWl",v=>Number(v).toFixed(1));
+bindR("rngBus","lblBus",v=>Number(v).toFixed(1));
+bindR("rngIt","lblIt",v=>v);
+
+["modeOpt","modeBase","modeCmp"].forEach(id => {
+  document.getElementById(id).onclick = () => {
+    ["modeOpt","modeBase","modeCmp"].forEach(x => document.getElementById(x).classList.remove("active"));
+    const el = document.getElementById(id); el.classList.add("active");
+    S.mode = el.dataset.mode;
+    document.getElementById("compareBar").classList.toggle("show", S.mode === "cmp");
+    render();
+  };
+});
+
+// Pan, Zoom & Cursor Coordinates
+canvas.addEventListener("wheel", e => {
+  if (!S.design) return; e.preventDefault();
+  S.zoom = Math.min(4.0, Math.max(0.5, S.zoom * (e.deltaY < 0 ? 1.12 : 0.9)));
+  render();
+}, { passive: false });
+canvas.onmousedown = e => { S.dragging = true; S.lastMx = e.clientX; S.lastMy = e.clientY; };
+window.onmouseup = () => S.dragging = false;
+canvas.onmousemove = e => {
+  if (!S.design || !S.fp) return;
+  if (S.dragging) { S.panX += e.clientX - S.lastMx; S.panY += e.clientY - S.lastMy; S.lastMx = e.clientX; S.lastMy = e.clientY; render(); return; }
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const t = getTransform();
+  document.getElementById("sbCursor").textContent = `X: ${t.ux(mx).toFixed(2)} µm  |  Y: ${t.uy(my).toFixed(2)} µm`;
+  const assign = S.mode === "base" ? S.baseAssign : S.curAssign;
+  let found = null;
+  for (const p of S.design.pins) {
+    const s = assign[p.name];
+    if (Math.hypot(mx - t.sx(s.x), my - t.sy(s.y)) < 9) { found = p; break; }
+  }
+  S.hoverPin = found ? found.name : null;
+  const tip = document.getElementById("tooltip");
+  if (found) {
+    const s = assign[found.name];
+    tip.style.display = "block"; tip.style.left = `${e.clientX+12}px`; tip.style.top = `${e.clientY+12}px`;
+    tip.innerHTML = `<b>${found.name}</b> [${found.dir}]<br/>LAYER: ${s.layer} | SIDE: ${s.side}<br/>LOC: (${s.x.toFixed(2)}, ${s.y.toFixed(2)}) µm<br/>MACRO: ${found.group}`;
+  } else tip.style.display = "none";
+  render();
+};
+
+resizeCanvas();
+</script>
+</body>
+</html>

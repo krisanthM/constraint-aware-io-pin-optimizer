@@ -1,0 +1,19 @@
+# =============================================================================
+# Yosys Synthesis Script for OpenROAD Flow
+# Usage (Linux / WSL2 / Docker with Yosys installed):
+#   yosys -s openroad_flow/synth.ys
+# =============================================================================
+
+read_verilog rtl/alu_8bit.v rtl/soc_top.v
+hierarchy -check -top soc_top
+
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+
+# Export JSON netlist for Python pin assignment optimizer
+write_json outputs/soc_top/soc_top_yosys.json
+
+# Export synthesized Verilog netlist for OpenROAD
+write_verilog -noattr outputs/soc_top/soc_top_synth.v
+
+stat
